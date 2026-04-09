@@ -21,10 +21,22 @@
   --s4: #EC4899; --s4-light: #FDF2F8; --s4-border: #F9A8D4;
   --s5: #A855F7; --s5-light: #FAF5FF; --s5-border: #D8B4FE;
   --radius: 8px; --radius-lg: 12px;
-  --sidebar-w: 240px; --bottom-nav-h: 64px;
+  --sidebar-w: 240px; --bottom-nav-h: 64px; --mobile-header-h: 52px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+
+/* ─── MOBILE HEADER ─── */
+#mobile-header{display:none;height:var(--mobile-header-h);background:var(--sidebar-bg);color:#fff;align-items:center;justify-content:space-between;padding:0 14px;position:fixed;top:0;left:0;right:0;z-index:200}
+.mobile-title{font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;color:#FAFAF9}
+.mobile-admin-badge{font-size:10px;font-weight:700;background:#F59E0B;color:#1C1917;padding:2px 7px;border-radius:99px;margin-left:6px;display:none}
+.mode-toggle-mini{background:rgba(255,255,255,0.12);border-radius:7px;display:flex;padding:2px;gap:1px}
+.mode-btn-mini{padding:5px 10px;border:none;background:transparent;color:#A8A29E;font-size:11px;font-weight:600;border-radius:5px;cursor:pointer;font-family:'Noto Sans JP',sans-serif;transition:all .2s;white-space:nowrap}
+.mode-btn-mini.active{background:#FAFAF9;color:var(--sidebar-bg)}
+.mobile-logout-btn{background:none;border:1px solid rgba(252,165,165,0.5);color:#FCA5A5;border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;font-family:'Noto Sans JP',sans-serif;display:none}
+
+/* ─── LAYOUT ─── */
+#app{display:flex;flex:1}
 
 /* ─── SIDEBAR ─── */
 #sidebar{width:var(--sidebar-w);background:var(--sidebar-bg);color:var(--sidebar-text);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;overflow-y:auto}
@@ -67,13 +79,12 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text
 /* ─── SHIFT TABLE ─── */
 .shift-table-wrapper{overflow-x:auto;border-radius:var(--radius-lg)}
 .shift-table{width:100%;border-collapse:collapse;table-layout:fixed}
-.shift-table th,.shift-table td{border:1px solid var(--border);padding:9px 7px;text-align:center;font-size:12px;min-width:90px}
+.shift-table th,.shift-table td{border:1px solid var(--border);padding:9px 7px;text-align:center;font-size:12px;min-width:100px}
 .shift-table thead th{background:#F9F8F6;font-weight:600;white-space:nowrap;position:sticky;top:0;z-index:1}
 .shift-table th.day-col{width:72px;min-width:72px}
-.day-header{}
 .day-header.sat{color:#3B82F6}
 .day-header.sun,.day-header.hol{color:#EF4444}
-.shift-cell{vertical-align:top;min-height:52px}
+.shift-cell{vertical-align:top;min-height:60px}
 
 /* ─── STAFF TAGS ─── */
 .staff-tag{display:inline-block;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:500;margin:2px;white-space:nowrap}
@@ -87,6 +98,7 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text
 .tag-s3-light{background:var(--s3-light);color:var(--s3);border:1px solid var(--s3-border)}
 .tag-s4-light{background:var(--s4-light);color:var(--s4);border:1px solid var(--s4-border)}
 .tag-s5-light{background:var(--s5-light);color:var(--s5);border:1px solid var(--s5-border)}
+.tag-conflict{outline:2px solid #EF4444;outline-offset:1px}
 
 /* ─── FORMS ─── */
 .form-group{margin-bottom:14px}
@@ -114,19 +126,23 @@ input:focus,select:focus{border-color:#A8A29E;box-shadow:0 0 0 2px rgba(168,162,
 .stat-value{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:500}
 .stat-label{font-size:11px;color:var(--text-muted);margin-top:4px}
 
-/* ─── TABS ─── */
-.tabs{display:flex;gap:4px;border-bottom:2px solid var(--border);margin-bottom:20px}
-.tab-btn{padding:9px 18px;border:none;background:transparent;font-size:13px;font-family:'Noto Sans JP',sans-serif;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s;color:var(--text-muted)}
-.tab-btn.active{border-bottom-color:var(--text);color:var(--text);font-weight:600}
-.tab-btn:hover{background:var(--bg);color:var(--text)}
-
 /* ─── DROPDOWN ─── */
-.dropdown-menu{position:absolute;top:calc(100% + 4px);left:0;z-index:500;background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 8px 24px rgba(0,0,0,0.12);min-width:200px;overflow:hidden;animation:dropIn .15s ease}
+.dropdown-menu{position:absolute;top:calc(100% + 4px);left:0;z-index:500;background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 8px 24px rgba(0,0,0,0.14);min-width:210px;overflow:hidden;animation:dropIn .15s ease}
 @keyframes dropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 .dropdown-item{padding:9px 14px;cursor:pointer;font-size:13px;display:flex;align-items:center;gap:8px}
 .dropdown-item:hover{background:var(--bg)}
 .dropdown-item.assigned{background:#F0FDF4}
 .dropdown-check{color:#22C55E;font-weight:700;width:16px;text-align:center;flex-shrink:0}
+
+/* ─── END TIME EDIT POPUP ─── */
+.end-edit-popup{position:absolute;z-index:600;background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 8px 24px rgba(0,0,0,0.14);padding:12px;min-width:200px;animation:dropIn .15s ease}
+.end-edit-popup label{font-size:12px;margin-bottom:6px}
+.end-edit-popup select{font-size:13px;padding:6px 8px}
+.end-edit-popup .btn-row{display:flex;gap:6px;margin-top:10px;justify-content:flex-end}
+
+/* ─── CONFLICT BANNER ─── */
+.conflict-banner{background:#FEF2F2;border:1px solid #FECACA;border-radius:var(--radius);padding:10px 14px;font-size:12px;color:#B91C1C;margin-bottom:14px;display:flex;align-items:flex-start;gap:8px}
+.conflict-list{margin-top:4px;font-weight:600}
 
 /* ─── MODAL ─── */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;padding:16px}
@@ -141,7 +157,7 @@ input:focus,select:focus{border-color:#A8A29E;box-shadow:0 0 0 2px rgba(168,162,
 .error-msg{color:#DC2626;font-size:12px;margin-top:6px;min-height:18px}
 
 /* ─── TOAST ─── */
-#toast-container{position:fixed;bottom:80px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+#toast-container{position:fixed;bottom:80px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
 .toast{background:var(--sidebar-bg);color:#fff;padding:11px 18px;border-radius:var(--radius);font-size:13px;animation:fadeUp .25s ease;max-width:300px;box-shadow:0 4px 12px rgba(0,0,0,0.2)}
 .toast.success{background:#15803D}
 .toast.error{background:#B91C1C}
@@ -167,11 +183,13 @@ input:focus,select:focus{border-color:#A8A29E;box-shadow:0 0 0 2px rgba(168,162,
 .fill-bar.bad{background:#EF4444}
 
 /* ─── CONFIRM TABLE ─── */
-.confirm-cell{cursor:pointer;position:relative;vertical-align:top;min-height:52px}
+.confirm-cell{cursor:pointer;position:relative;vertical-align:top;min-height:60px}
 .confirm-cell:hover{background:#F9F8F6}
-.cell-add-hint{font-size:12px;color:#C8C4BE;margin-top:4px;user-select:none}
+.cell-add-hint{font-size:11px;color:#C8C4BE;margin-top:4px;user-select:none}
 .remove-tag{cursor:pointer}
 .remove-tag:hover{opacity:.8}
+.edit-end-btn{background:none;border:none;cursor:pointer;font-size:11px;color:var(--text-muted);padding:0 2px;vertical-align:middle;line-height:1}
+.edit-end-btn:hover{color:var(--text)}
 
 /* ─── QUOTA ─── */
 .quota-control{display:flex;align-items:center;gap:8px}
@@ -181,37 +199,51 @@ input:focus,select:focus{border-color:#A8A29E;box-shadow:0 0 0 2px rgba(168,162,
 
 /* ─── BOTTOM NAV ─── */
 #bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;height:var(--bottom-nav-h);background:var(--sidebar-bg);z-index:100;align-items:center;justify-content:space-around;padding:0 4px}
-.bottom-nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:#A8A29E;font-size:9px;padding:6px 6px;border-radius:8px;transition:all .15s;min-width:52px;max-width:64px;flex:1}
+.bottom-nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:#A8A29E;font-size:9px;padding:6px 4px;border-radius:8px;transition:all .15s;min-width:48px;max-width:64px;flex:1;text-align:center}
 .bottom-nav-item.active{color:#fff}
 .bottom-nav-item.disabled{opacity:.3;pointer-events:none}
 .bottom-nav-icon{font-size:18px}
 
 /* ─── MISC ─── */
 .sep{height:1px;background:var(--border);margin:16px 0}
-.hidden{display:none!important}
 .text-muted{color:var(--text-muted);font-size:13px}
 .flex-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-
-/* ─── MATRIX TABLE ─── */
-.matrix-table{font-size:11px;min-width:600px}
-.matrix-table th,.matrix-table td{padding:7px 5px;white-space:nowrap}
-.req-dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0}
+.time-range{font-family:'JetBrains Mono',monospace;font-size:10px;opacity:.85}
 
 /* ─── RESPONSIVE ─── */
 @media(max-width:768px){
   #sidebar{display:none!important}
-  #main{margin-left:0;padding-bottom:var(--bottom-nav-h)}
+  #mobile-header{display:flex}
+  #main{margin-left:0;padding-top:var(--mobile-header-h);padding-bottom:var(--bottom-nav-h)}
   #bottom-nav{display:flex}
-  #toast-container{bottom:calc(var(--bottom-nav-h) + 8px);right:12px;left:12px}
+  #toast-container{bottom:calc(var(--bottom-nav-h)+8px);right:12px;left:12px}
   .toast{max-width:100%}
   .page{padding:14px}
   .page-title{font-size:20px}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
-  .week-label{font-size:11px}
+  .week-label{font-size:11px;min-width:120px}
+  .end-edit-popup{min-width:180px}
 }
 </style>
 </head>
 <body>
+
+<!-- ═══ MOBILE HEADER ═══ -->
+<div id="mobile-header">
+  <div style="display:flex;align-items:center;gap:6px">
+    <div class="mobile-title">📋 シフト管理</div>
+    <span class="mobile-admin-badge" id="mobile-admin-badge">管理者</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px">
+    <div class="mode-toggle-mini" id="mode-toggle-mini">
+      <button class="mode-btn-mini active" id="mbtn-staff">スタッフ</button>
+      <button class="mode-btn-mini" id="mbtn-admin">管理者</button>
+    </div>
+    <button class="mobile-logout-btn" id="mbtn-logout">ログアウト</button>
+  </div>
+</div>
+
+<div id="app">
 
 <!-- ═══ SIDEBAR ═══ -->
 <div id="sidebar">
@@ -237,7 +269,7 @@ input:focus,select:focus{border-color:#A8A29E;box-shadow:0 0 0 2px rgba(168,162,
   <div class="page" id="page-schedule">
     <div class="page-header">
       <div class="page-title">📅 シフト表</div>
-      <div class="page-subtitle">週単位の確定シフトを確認できます（★ = 特別日）</div>
+      <div class="page-subtitle">確定済みスタッフと出退勤時間を確認できます（★ = 特別日）</div>
     </div>
     <div class="week-nav">
       <button id="sched-prev-week">◀ 前週</button>
@@ -309,26 +341,18 @@ input:focus,select:focus{border-color:#A8A29E;box-shadow:0 0 0 2px rgba(168,162,
   <div class="page" id="page-admin-list">
     <div class="page-header">
       <div class="page-title">📋 希望一覧</div>
-      <div class="page-subtitle">全スタッフの提出状況を確認できます</div>
+      <div class="page-subtitle">各スタッフの希望シフト・出退勤時間を確認できます</div>
     </div>
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-value" id="stat-submitted">0</div>
         <div class="stat-label">提出者数</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-value" id="stat-pending" style="color:var(--text-muted)">-</div>
-        <div class="stat-label">スタッフ登録なし</div>
-      </div>
     </div>
     <div class="week-nav">
       <button id="admin-list-prev-week">◀ 前週</button>
       <span class="week-label" id="admin-list-week-label">読み込み中…</span>
       <button id="admin-list-next-week">次週 ▶</button>
-    </div>
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="matrix">マトリックス表</button>
-      <button class="tab-btn" data-tab="bystaff">スタッフ別</button>
     </div>
     <div id="admin-list-content"></div>
   </div>
@@ -337,7 +361,7 @@ input:focus,select:focus{border-color:#A8A29E;box-shadow:0 0 0 2px rgba(168,162,
   <div class="page" id="page-admin-confirm">
     <div class="page-header">
       <div class="page-title">✅ シフト確定</div>
-      <div class="page-subtitle">セルをクリックしてスタッフをアサイン／解除できます</div>
+      <div class="page-subtitle">セルをクリックしてアサイン／解除 | ✏ で退勤時間を変更</div>
     </div>
     <div class="stats-grid">
       <div class="stat-card">
@@ -349,6 +373,7 @@ input:focus,select:focus{border-color:#A8A29E;box-shadow:0 0 0 2px rgba(168,162,
         <div class="stat-label">不足数</div>
       </div>
     </div>
+    <div id="conflict-container"></div>
     <div class="week-nav">
       <button id="confirm-prev-week">◀ 前週</button>
       <span class="week-label" id="confirm-week-label">読み込み中…</span>
@@ -362,10 +387,11 @@ input:focus,select:focus{border-color:#A8A29E;box-shadow:0 0 0 2px rgba(168,162,
     <div class="card" style="padding:0;overflow:hidden">
       <div id="confirm-table-container"></div>
     </div>
-    <p class="text-muted" style="margin-top:10px">* セルをクリック → スタッフを選択 | タグの ✕ で解除</p>
+    <p class="text-muted" style="margin-top:10px">* セルをクリック → スタッフ選択 | タグの ✕ で解除 | ✏ で退勤時間変更</p>
   </div>
 
 </div><!-- #main -->
+</div><!-- #app -->
 
 <!-- ═══ BOTTOM NAV ═══ -->
 <div id="bottom-nav"></div>
@@ -381,7 +407,7 @@ input:focus,select:focus{border-color:#A8A29E;box-shadow:0 0 0 2px rgba(168,162,
       <label>パスワード</label>
       <div class="pw-field">
         <input type="password" id="auth-password" placeholder="パスワードを入力" autocomplete="current-password">
-        <button class="pw-toggle" type="button" title="表示/非表示">👁</button>
+        <button class="pw-toggle" type="button">👁</button>
       </div>
     </div>
     <div class="error-msg" id="auth-error"></div>
@@ -464,10 +490,7 @@ const SHIFTS = [
   { id:'s4', name:'中・遅番', start:'20:00', ends:['23:00','23:30','翌0:00','翌0:30','翌1:00','翌1:30','翌2:00','翌2:30','翌3:00'] },
   { id:'s5', name:'遅番',     start:'22:00', ends:['翌0:00','翌0:30','翌1:00','翌1:30','翌2:00','翌2:30','翌3:00'] }
 ];
-
 const DAYS_JP = ['月','火','水','木','金','土','日'];
-
-// Japanese public holidays 2025-2026
 const JP_HOLIDAYS = new Set([
   '2025-01-01','2025-01-13','2025-02-11','2025-02-23','2025-02-24',
   '2025-03-20','2025-04-29','2025-05-03','2025-05-04','2025-05-05','2025-05-06',
@@ -493,66 +516,108 @@ window.storage = {
 // CRYPTO
 // ════════════════════════════════════════════
 async function sha256(text) {
-  const encoder = new TextEncoder();
-  const data = encoder.encode(text);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-  return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2,'0')).join('');
+  const data = new TextEncoder().encode(text);
+  const hash = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2,'0')).join('');
 }
 
 // ════════════════════════════════════════════
 // DATE UTILS
 // ════════════════════════════════════════════
 function dateStr(date) {
-  const y = date.getFullYear();
-  const m = String(date.getMonth()+1).padStart(2,'0');
-  const d = String(date.getDate()).padStart(2,'0');
-  return `${y}-${m}-${d}`;
+  return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
 }
-
 function getMondayOf(date) {
-  const d = new Date(date);
-  d.setHours(0,0,0,0);
+  const d = new Date(date); d.setHours(0,0,0,0);
   const dow = d.getDay();
-  const diff = dow === 0 ? -6 : 1 - dow;
-  d.setDate(d.getDate() + diff);
+  d.setDate(d.getDate() + (dow===0 ? -6 : 1-dow));
   return d;
 }
-
-function addDays(date, n) {
-  const d = new Date(date);
-  d.setDate(d.getDate() + n);
-  return d;
-}
-
-function getWeekDates(monday) {
-  return Array.from({length:7}, (_,i) => addDays(monday, i));
-}
-
+function addDays(date, n) { const d = new Date(date); d.setDate(d.getDate()+n); return d; }
+function getWeekDates(monday) { return Array.from({length:7},(_,i)=>addDays(monday,i)); }
 function weekKey(monday) { return dateStr(monday); }
-
 function formatWeekRange(monday) {
-  const sunday = addDays(monday, 6);
-  const fmt = d => `${d.getMonth()+1}/${d.getDate()}`;
-  return `${monday.getFullYear()}年 ${fmt(monday)}（月） 〜 ${fmt(sunday)}（日）`;
+  const sun = addDays(monday,6);
+  const fmt = d=>`${d.getMonth()+1}/${d.getDate()}`;
+  return `${monday.getFullYear()}年 ${fmt(monday)}（月）〜${fmt(sun)}（日）`;
 }
-
 function getDayType(date) {
   const dow = date.getDay();
-  if (dow === 6) return 'sat';
-  if (dow === 0) return 'sun';
+  if (dow===6) return 'sat'; if (dow===0) return 'sun';
   if (JP_HOLIDAYS.has(dateStr(date))) return 'hol';
   return 'weekday';
 }
-
 function isSpecialDay(date) {
-  const type = getDayType(date);
-  if (type !== 'weekday') return true;
-  const m = date.getMonth()+1, d = date.getDate();
-  if (m===4 && d>=29) return true;
-  if (m===5 && d<=5) return true;
-  if (m===12 && d>=28) return true;
-  if (m===1 && d<=4) return true;
-  return false;
+  if (getDayType(date)!=='weekday') return true;
+  const m=date.getMonth()+1, d=date.getDate();
+  return (m===4&&d>=29)||(m===5&&d<=5)||(m===12&&d>=28)||(m===1&&d<=4);
+}
+
+// ════════════════════════════════════════════
+// TIME UTILS
+// ════════════════════════════════════════════
+function timeToMinutes(t) {
+  if (!t) return 0;
+  const next = t.startsWith('翌');
+  const clean = next ? t.slice(1) : t;
+  const [h,m] = clean.split(':').map(Number);
+  return (next ? 1440 : 0) + h*60 + (m||0);
+}
+
+// ════════════════════════════════════════════
+// END TIME HELPERS
+// ════════════════════════════════════════════
+function getStaffEndTime(ds, shiftId, name, wk) {
+  // Check admin override first
+  const overrides = storage.get(`conf-ends-${weekKey(wk)}`) || {};
+  const ov = overrides[ds]?.[shiftId]?.[name];
+  if (ov) return ov;
+  // Fall back to staff's own request
+  const req = storage.get(`req-${weekKey(wk)}-${name}`) || {};
+  const end = req[ds]?.[shiftId]?.end;
+  if (end) return end;
+  // Last resort: first end option
+  return SHIFTS.find(s=>s.id===shiftId)?.ends[0] || '';
+}
+
+function setStaffEndOverride(ds, shiftId, name, end, wk) {
+  const key = `conf-ends-${weekKey(wk)}`;
+  const overrides = storage.get(key) || {};
+  if (!overrides[ds]) overrides[ds]={};
+  if (!overrides[ds][shiftId]) overrides[ds][shiftId]={};
+  overrides[ds][shiftId][name] = end;
+  storage.set(key, overrides);
+}
+
+// ════════════════════════════════════════════
+// CONFLICT DETECTION
+// ════════════════════════════════════════════
+function detectConflicts(ds, confData, wk) {
+  // Returns { name: [shiftId, ...] } for staff with overlapping shift times
+  const staffShifts = {};
+  SHIFTS.forEach(s => {
+    const assigned = confData[ds]?.[s.id] || [];
+    const startMin = timeToMinutes(s.start);
+    assigned.forEach(name => {
+      const endMin = timeToMinutes(getStaffEndTime(ds, s.id, name, wk));
+      if (!staffShifts[name]) staffShifts[name] = [];
+      staffShifts[name].push({ shiftId:s.id, startMin, endMin, shiftName:s.name });
+    });
+  });
+  const result = {};
+  Object.entries(staffShifts).forEach(([name, shifts]) => {
+    for (let i=0; i<shifts.length; i++) {
+      for (let j=i+1; j<shifts.length; j++) {
+        const a=shifts[i], b=shifts[j];
+        if (a.startMin < b.endMin && a.endMin > b.startMin) {
+          if (!result[name]) result[name]=[];
+          if (!result[name].includes(a.shiftId)) result[name].push(a.shiftId);
+          if (!result[name].includes(b.shiftId)) result[name].push(b.shiftId);
+        }
+      }
+    }
+  });
+  return result;
 }
 
 // ════════════════════════════════════════════
@@ -562,12 +627,11 @@ const state = {
   isAdmin: false,
   currentPage: 'schedule',
   scheduleWeek: getMondayOf(new Date()),
-  requestWeek: getMondayOf(addDays(new Date(), 7)),
+  requestWeek: getMondayOf(addDays(new Date(),7)),
   myShiftWeek: getMondayOf(new Date()),
-  adminListWeek: getMondayOf(addDays(new Date(), 7)),
-  adminConfirmWeek: getMondayOf(addDays(new Date(), 7)),
+  adminListWeek: getMondayOf(addDays(new Date(),7)),
+  adminConfirmWeek: getMondayOf(addDays(new Date(),7)),
   currentUser: '',
-  adminListTab: 'matrix',
   countdownTimer: null
 };
 
@@ -575,13 +639,13 @@ const state = {
 // TOAST
 // ════════════════════════════════════════════
 function showToast(msg, type='info') {
-  const container = document.getElementById('toast-container');
-  const toast = document.createElement('div');
-  toast.className = `toast${type !== 'info' ? ' '+type : ''}`;
-  toast.textContent = msg;
-  container.appendChild(toast);
-  setTimeout(() => { toast.style.opacity='0'; toast.style.transition='opacity .3s'; }, 2600);
-  setTimeout(() => toast.remove(), 3000);
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = `toast${type!=='info'?' '+type:''}`;
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transition='opacity .3s'; },2600);
+  setTimeout(()=>t.remove(),3000);
 }
 
 // ════════════════════════════════════════════
@@ -591,20 +655,19 @@ const NAV_ITEMS = [
   { id:'schedule',      label:'シフト表',   icon:'📅', adminOnly:false },
   { id:'request',       label:'希望提出',   icon:'✏️', adminOnly:false },
   { id:'myshift',       label:'マイシフト', icon:'👤', adminOnly:false },
-  { id:'admin-list',    label:'希望一覧',   icon:'📋', adminOnly:true },
-  { id:'admin-confirm', label:'シフト確定', icon:'✅', adminOnly:true }
+  { id:'admin-list',    label:'希望一覧',   icon:'📋', adminOnly:true  },
+  { id:'admin-confirm', label:'シフト確定', icon:'✅', adminOnly:true  }
 ];
 
 function navigate(pageId) {
-  const item = NAV_ITEMS.find(n => n.id === pageId);
+  const item = NAV_ITEMS.find(n=>n.id===pageId);
   if (item?.adminOnly && !state.isAdmin) { navigate('schedule'); return; }
-  closeDropdown();
+  closeDropdown(); closeEndEditPopup();
   state.currentPage = pageId;
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  const page = document.getElementById('page-' + pageId);
-  if (page) { page.classList.add('active'); }
-  document.querySelectorAll('.nav-item, .bottom-nav-item').forEach(el => {
-    el.classList.toggle('active', el.dataset.page === pageId);
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+pageId)?.classList.add('active');
+  document.querySelectorAll('.nav-item,.bottom-nav-item').forEach(el=>{
+    el.classList.toggle('active', el.dataset.page===pageId);
   });
   renderPage(pageId);
 }
@@ -620,17 +683,23 @@ function renderPage(id) {
 }
 
 function updateNavForMode() {
-  document.querySelectorAll('.nav-item, .bottom-nav-item').forEach(el => {
-    const adminOnly = NAV_ITEMS.find(n => n.id === el.dataset.page)?.adminOnly;
+  document.querySelectorAll('.nav-item,.bottom-nav-item').forEach(el=>{
+    const adminOnly = NAV_ITEMS.find(n=>n.id===el.dataset.page)?.adminOnly;
     el.classList.toggle('disabled', !!(adminOnly && !state.isAdmin));
   });
 }
 
 function updateSidebarForMode() {
+  // PC sidebar
   document.getElementById('admin-badge').style.display = state.isAdmin ? 'block' : 'none';
   document.getElementById('sidebar-footer').style.display = state.isAdmin ? 'flex' : 'none';
   document.getElementById('btn-mode-staff').classList.toggle('active', !state.isAdmin);
   document.getElementById('btn-mode-admin').classList.toggle('active', state.isAdmin);
+  // Mobile header
+  document.getElementById('mobile-admin-badge').style.display = state.isAdmin ? 'inline-block' : 'none';
+  document.getElementById('mbtn-logout').style.display = state.isAdmin ? 'inline-block' : 'none';
+  document.getElementById('mbtn-staff').classList.toggle('active', !state.isAdmin);
+  document.getElementById('mbtn-admin').classList.toggle('active', state.isAdmin);
 }
 
 // ════════════════════════════════════════════
@@ -639,28 +708,19 @@ function updateSidebarForMode() {
 async function checkAdminPassword(pw) {
   const stored = storage.get('admin-password-hash');
   if (!stored) return false;
-  const hash = await sha256(pw);
-  return hash === stored;
+  return (await sha256(pw)) === stored;
 }
-
-async function setAdminPassword(pw) {
-  storage.set('admin-password-hash', await sha256(pw));
-}
+async function setAdminPassword(pw) { storage.set('admin-password-hash', await sha256(pw)); }
 
 function enterAdminMode() {
   state.isAdmin = true;
-  updateNavForMode();
-  updateSidebarForMode();
+  updateNavForMode(); updateSidebarForMode();
   showToast('管理者モードに切り替えました', 'success');
 }
-
 function exitAdminMode() {
   state.isAdmin = false;
-  if (NAV_ITEMS.find(n => n.id === state.currentPage)?.adminOnly) {
-    navigate('schedule');
-  }
-  updateNavForMode();
-  updateSidebarForMode();
+  if (NAV_ITEMS.find(n=>n.id===state.currentPage)?.adminOnly) navigate('schedule');
+  updateNavForMode(); updateSidebarForMode();
   showToast('スタッフモードに戻りました');
 }
 
@@ -672,82 +732,72 @@ function closeModal(id) { document.getElementById(id).classList.remove('open'); 
 
 function showAuthModal() {
   if (!storage.get('admin-password-hash')) { showSetupModal(); return; }
-  document.getElementById('auth-password').value = '';
-  document.getElementById('auth-error').textContent = '';
+  document.getElementById('auth-password').value='';
+  document.getElementById('auth-error').textContent='';
   openModal('modal-auth');
-  setTimeout(() => document.getElementById('auth-password').focus(), 100);
+  setTimeout(()=>document.getElementById('auth-password').focus(),100);
 }
-
 async function submitAuth() {
   const pw = document.getElementById('auth-password').value;
   const errEl = document.getElementById('auth-error');
-  if (!pw) { errEl.textContent = 'パスワードを入力してください'; return; }
-  const ok = await checkAdminPassword(pw);
-  if (ok) {
-    closeModal('modal-auth');
-    enterAdminMode();
+  if (!pw) { errEl.textContent='パスワードを入力してください'; return; }
+  if (await checkAdminPassword(pw)) {
+    closeModal('modal-auth'); enterAdminMode();
   } else {
-    errEl.textContent = 'パスワードが違います';
-    document.getElementById('auth-password').value = '';
+    errEl.textContent='パスワードが違います';
+    document.getElementById('auth-password').value='';
     document.getElementById('auth-password').focus();
-    document.getElementById('btn-mode-staff').classList.add('active');
-    document.getElementById('btn-mode-admin').classList.remove('active');
+    // Reset toggles
+    ['btn-mode-staff','mbtn-staff'].forEach(id=>document.getElementById(id).classList.add('active'));
+    ['btn-mode-admin','mbtn-admin'].forEach(id=>document.getElementById(id).classList.remove('active'));
   }
 }
-
 function cancelAuth() {
   closeModal('modal-auth');
   if (!state.isAdmin) {
-    document.getElementById('btn-mode-staff').classList.add('active');
-    document.getElementById('btn-mode-admin').classList.remove('active');
+    ['btn-mode-staff','mbtn-staff'].forEach(id=>document.getElementById(id).classList.add('active'));
+    ['btn-mode-admin','mbtn-admin'].forEach(id=>document.getElementById(id).classList.remove('active'));
   }
 }
-
 function showSetupModal() {
-  ['setup-pw1','setup-pw2'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('setup-error').textContent = '';
+  ['setup-pw1','setup-pw2'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('setup-error').textContent='';
   openModal('modal-setup');
-  setTimeout(() => document.getElementById('setup-pw1').focus(), 100);
+  setTimeout(()=>document.getElementById('setup-pw1').focus(),100);
 }
-
 async function submitSetup() {
-  const pw1 = document.getElementById('setup-pw1').value;
-  const pw2 = document.getElementById('setup-pw2').value;
-  const errEl = document.getElementById('setup-error');
-  if (!pw1) { errEl.textContent = 'パスワードを入力してください'; return; }
-  if (pw1.length < 4) { errEl.textContent = 'パスワードは4文字以上にしてください'; return; }
-  if (pw1 !== pw2) { errEl.textContent = 'パスワードが一致しません'; return; }
+  const pw1=document.getElementById('setup-pw1').value;
+  const pw2=document.getElementById('setup-pw2').value;
+  const errEl=document.getElementById('setup-error');
+  if (!pw1) { errEl.textContent='パスワードを入力してください'; return; }
+  if (pw1.length<4) { errEl.textContent='パスワードは4文字以上にしてください'; return; }
+  if (pw1!==pw2) { errEl.textContent='パスワードが一致しません'; return; }
   await setAdminPassword(pw1);
-  closeModal('modal-setup');
-  enterAdminMode();
-  showToast('パスワードを設定しました', 'success');
+  closeModal('modal-setup'); enterAdminMode();
+  showToast('パスワードを設定しました','success');
 }
-
 function showChangePwModal() {
-  ['cp-current','cp-new','cp-confirm'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('cp-error').textContent = '';
+  ['cp-current','cp-new','cp-confirm'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('cp-error').textContent='';
   openModal('modal-change-pw');
-  setTimeout(() => document.getElementById('cp-current').focus(), 100);
+  setTimeout(()=>document.getElementById('cp-current').focus(),100);
 }
-
 async function submitChangePw() {
-  const current = document.getElementById('cp-current').value;
-  const newPw   = document.getElementById('cp-new').value;
-  const confirm = document.getElementById('cp-confirm').value;
-  const errEl   = document.getElementById('cp-error');
-  if (!current) { errEl.textContent = '現在のパスワードを入力してください'; return; }
-  const ok = await checkAdminPassword(current);
-  if (!ok) { errEl.textContent = '現在のパスワードが違います'; return; }
-  if (!newPw) { errEl.textContent = '新しいパスワードを入力してください'; return; }
-  if (newPw.length < 4) { errEl.textContent = 'パスワードは4文字以上にしてください'; return; }
-  if (newPw !== confirm) { errEl.textContent = '新しいパスワードが一致しません'; return; }
-  await setAdminPassword(newPw);
-  closeModal('modal-change-pw');
-  showToast('パスワードを変更しました', 'success');
+  const cur=document.getElementById('cp-current').value;
+  const nw=document.getElementById('cp-new').value;
+  const cf=document.getElementById('cp-confirm').value;
+  const errEl=document.getElementById('cp-error');
+  if (!cur) { errEl.textContent='現在のパスワードを入力してください'; return; }
+  if (!await checkAdminPassword(cur)) { errEl.textContent='現在のパスワードが違います'; return; }
+  if (!nw) { errEl.textContent='新しいパスワードを入力してください'; return; }
+  if (nw.length<4) { errEl.textContent='パスワードは4文字以上にしてください'; return; }
+  if (nw!==cf) { errEl.textContent='新しいパスワードが一致しません'; return; }
+  await setAdminPassword(nw);
+  closeModal('modal-change-pw'); showToast('パスワードを変更しました','success');
 }
 
 // ════════════════════════════════════════════
-// PAGE 1: SCHEDULE
+// PAGE 1: SCHEDULE（出退勤時間表示付き）
 // ════════════════════════════════════════════
 function renderSchedule() {
   const wk = state.scheduleWeek;
@@ -758,31 +808,37 @@ function renderSchedule() {
   let html = '<div class="shift-table-wrapper"><table class="shift-table"><thead><tr>';
   html += '<th class="day-col">曜日</th>';
   SHIFTS.forEach(s => {
-    html += `<th><span class="staff-tag tag-${s.id}">${s.name}</span><br><small style="font-family:'JetBrains Mono',monospace;color:var(--text-muted);font-size:10px">${s.start}〜</small></th>`;
+    html += `<th><span class="staff-tag tag-${s.id}">${s.name}</span><br><small class="time-range" style="color:var(--text-muted)">${s.start}〜</small></th>`;
   });
   html += '</tr></thead><tbody>';
 
-  dates.forEach((date, i) => {
+  dates.forEach((date,i) => {
     const ds = dateStr(date);
     const type = getDayType(date);
     const isSpec = isSpecialDay(date);
     const dayConf = confData[ds] || {};
-    let cls = '';
-    if (type==='sat') cls='sat'; else if (type==='sun'||type==='hol') cls='sun';
+    let cls = type==='sat'?'sat':(type==='sun'||type==='hol'?'sun':'');
 
     html += '<tr>';
-    html += `<th class="day-header ${cls}" style="font-weight:600;white-space:nowrap">
+    html += `<th class="day-header ${cls}" style="white-space:nowrap;font-weight:600">
       ${DAYS_JP[i]}<br>
-      <small style="font-family:'JetBrains Mono',monospace;font-size:10px">${date.getMonth()+1}/${date.getDate()}</small>
-      ${isSpec ? '<br><span style="font-size:9px;color:#D97706">★</span>' : ''}
+      <small class="time-range">${date.getMonth()+1}/${date.getDate()}</small>
+      ${isSpec?'<br><span style="font-size:9px;color:#D97706">★</span>':''}
     </th>`;
+
     SHIFTS.forEach(s => {
       const assigned = dayConf[s.id] || [];
-      html += `<td class="shift-cell">${assigned.map(n => `<span class="staff-tag tag-${s.id}-light">${n}</span>`).join('')}</td>`;
+      html += `<td class="shift-cell">`;
+      assigned.forEach(name => {
+        const endTime = getStaffEndTime(ds, s.id, name, wk);
+        html += `<span class="staff-tag tag-${s.id}-light" title="${name} ${s.start}〜${endTime}">
+          ${name}<br><span class="time-range">${s.start}〜${endTime}</span>
+        </span>`;
+      });
+      html += `</td>`;
     });
     html += '</tr>';
   });
-
   html += '</tbody></table></div>';
   document.getElementById('schedule-table-container').innerHTML = html;
 }
@@ -797,29 +853,25 @@ function renderRequest() {
   startCountdown();
 
   let html = '';
-  dates.forEach((date, i) => {
+  dates.forEach((date,i) => {
     const ds = dateStr(date);
     const type = getDayType(date);
     const isSpec = isSpecialDay(date);
-    let dayLabel = DAYS_JP[i];
-    let dayStyle = '';
-    if (type==='sat') dayStyle='color:#3B82F6;font-weight:700';
-    else if (type==='sun'||type==='hol') dayStyle='color:#DC2626;font-weight:700';
+    let dayStyle = type==='sat'?'color:#3B82F6;font-weight:700':type==='sun'||type==='hol'?'color:#DC2626;font-weight:700':'';
 
     html += `<div class="day-request-card" data-ds="${ds}">
       <div class="day-request-header">
-        <span style="${dayStyle};font-size:16px">${dayLabel}</span>
+        <span style="${dayStyle};font-size:16px">${DAYS_JP[i]}</span>
         <span style="color:var(--text-muted);font-size:12px">${date.getMonth()+1}月${date.getDate()}日</span>
-        ${isSpec ? '<span class="special-badge">特別日</span>' : ''}
+        ${isSpec?'<span class="special-badge">特別日</span>':''}
         <label style="margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;font-weight:500">
-          <input type="checkbox" class="dayoff-cb" data-ds="${ds}" style="width:15px;height:15px;cursor:pointer">
-          🏖 休み希望
+          <input type="checkbox" class="dayoff-cb" data-ds="${ds}" style="width:15px;height:15px;cursor:pointer"> 🏖 休み希望
         </label>
       </div>
       <div class="shifts-wrap">`;
 
     SHIFTS.forEach(s => {
-      const opts = s.ends.map(e => `<option value="${e}">${e}</option>`).join('');
+      const opts = s.ends.map(e=>`<option value="${e}">${e}</option>`).join('');
       html += `<div class="shift-request-row" data-ds="${ds}" data-sid="${s.id}">
         <input type="checkbox" class="shift-cb" data-ds="${ds}" data-sid="${s.id}" style="width:15px;height:15px;cursor:pointer;flex-shrink:0">
         <span class="shift-name-badge tag-${s.id}">${s.name}</span>
@@ -828,412 +880,361 @@ function renderRequest() {
         <small style="color:var(--text-muted);font-size:10px">退勤</small>
       </div>`;
     });
-
     html += '</div></div>';
   });
 
   document.getElementById('request-days-container').innerHTML = html;
   bindRequestEvents();
-
-  // Restore current user name
-  if (state.currentUser) {
-    document.getElementById('req-username').value = state.currentUser;
-    loadRequestData();
-  }
+  if (state.currentUser) { document.getElementById('req-username').value=state.currentUser; loadRequestData(); }
 }
 
 function startCountdown() {
   if (state.countdownTimer) clearInterval(state.countdownTimer);
   const el = document.getElementById('countdown-display');
   if (!el) return;
-
-  function getSaturdayDeadline() {
-    const now = new Date();
-    const dow = now.getDay();
-    const daysUntilSat = dow <= 6 ? (6 - dow) : 0;
-    const sat = new Date(now);
-    sat.setDate(now.getDate() + daysUntilSat);
-    sat.setHours(23,0,0,0);
-    // If already past Saturday 23:00, show next Saturday
-    if (sat <= now) sat.setDate(sat.getDate() + 7);
-    return sat;
-  }
-
-  const deadline = getSaturdayDeadline();
+  const now = new Date();
+  const dow = now.getDay();
+  const sat = new Date(now);
+  sat.setDate(now.getDate()+(dow<=6?6-dow:0));
+  sat.setHours(23,0,0,0);
+  if (sat<=now) sat.setDate(sat.getDate()+7);
   function update() {
-    const el2 = document.getElementById('countdown-display');
-    if (!el2) { clearInterval(state.countdownTimer); return; }
-    const rem = deadline - Date.now();
-    if (rem <= 0) {
-      el2.innerHTML = '<span class="countdown deadline-passed">締め切り終了</span><span style="font-size:12px;color:var(--text-muted);margin-left:8px">（土曜23:00）</span>';
-      clearInterval(state.countdownTimer);
-      return;
-    }
-    const h = String(Math.floor(rem/3600000)).padStart(2,'0');
-    const m = String(Math.floor((rem%3600000)/60000)).padStart(2,'0');
-    const s = String(Math.floor((rem%60000)/1000)).padStart(2,'0');
-    el2.innerHTML = `<span class="countdown">${h}:${m}:${s}</span><span style="font-size:12px;color:var(--text-muted);margin-left:8px">（土曜23:00締め切り）</span>`;
+    const el2=document.getElementById('countdown-display'); if(!el2){clearInterval(state.countdownTimer);return;}
+    const rem=sat-Date.now();
+    if(rem<=0){el2.innerHTML='<span class="countdown deadline-passed">締め切り終了</span>';clearInterval(state.countdownTimer);return;}
+    const h=String(Math.floor(rem/3600000)).padStart(2,'0');
+    const m=String(Math.floor((rem%3600000)/60000)).padStart(2,'0');
+    const s=String(Math.floor((rem%60000)/1000)).padStart(2,'0');
+    el2.innerHTML=`<span class="countdown">${h}:${m}:${s}</span><span style="font-size:12px;color:var(--text-muted);margin-left:8px">（土曜23:00締め切り）</span>`;
   }
-  update();
-  state.countdownTimer = setInterval(update, 1000);
+  update(); state.countdownTimer=setInterval(update,1000);
 }
 
 function bindRequestEvents() {
-  document.querySelectorAll('.dayoff-cb').forEach(cb => {
-    cb.addEventListener('change', () => toggleDayOff(cb.dataset.ds, cb.checked));
+  document.querySelectorAll('.dayoff-cb').forEach(cb=>{
+    cb.addEventListener('change',()=>toggleDayOff(cb.dataset.ds,cb.checked));
   });
 }
-
-function toggleDayOff(ds, isOff) {
-  const card = document.querySelector(`.day-request-card[data-ds="${ds}"]`);
-  if (!card) return;
-  const wrap = card.querySelector('.shifts-wrap');
-  card.querySelectorAll('.shift-cb').forEach(sc => { sc.disabled = isOff; if(isOff) sc.checked = false; });
-  card.querySelectorAll('.shift-end-select').forEach(sel => sel.disabled = isOff);
-  wrap.style.opacity = isOff ? '0.4' : '';
-  wrap.style.pointerEvents = isOff ? 'none' : '';
+function toggleDayOff(ds,isOff) {
+  const card=document.querySelector(`.day-request-card[data-ds="${ds}"]`); if(!card) return;
+  const wrap=card.querySelector('.shifts-wrap');
+  card.querySelectorAll('.shift-cb').forEach(sc=>{sc.disabled=isOff;if(isOff)sc.checked=false;});
+  card.querySelectorAll('.shift-end-select').forEach(sel=>sel.disabled=isOff);
+  wrap.style.opacity=isOff?'0.4':''; wrap.style.pointerEvents=isOff?'none':'';
 }
-
 function loadRequestData() {
-  const name = state.currentUser;
-  if (!name) return;
-  const wk = state.requestWeek;
-  const data = storage.get(`req-${weekKey(wk)}-${name}`) || {};
-  const dates = getWeekDates(wk);
-  dates.forEach(date => {
-    const ds = dateStr(date);
-    const dayData = data[ds] || {};
-    const dayOffCb = document.querySelector(`.dayoff-cb[data-ds="${ds}"]`);
-    if (dayOffCb) {
-      dayOffCb.checked = !!dayData.dayOff;
-      if (dayData.dayOff) toggleDayOff(ds, true);
-    }
-    SHIFTS.forEach(s => {
-      const sd = dayData[s.id] || {};
-      const cb = document.querySelector(`.shift-cb[data-ds="${ds}"][data-sid="${s.id}"]`);
-      const sel = document.querySelector(`.shift-end-select[data-ds="${ds}"][data-sid="${s.id}"]`);
-      if (cb) cb.checked = !!sd.checked;
-      if (sel && sd.end) sel.value = sd.end;
+  const name=state.currentUser; if(!name) return;
+  const wk=state.requestWeek;
+  const data=storage.get(`req-${weekKey(wk)}-${name}`) || {};
+  getWeekDates(wk).forEach(date=>{
+    const ds=dateStr(date); const dayData=data[ds]||{};
+    const cb=document.querySelector(`.dayoff-cb[data-ds="${ds}"]`);
+    if(cb&&dayData.dayOff){cb.checked=true;toggleDayOff(ds,true);}
+    SHIFTS.forEach(s=>{
+      const sd=dayData[s.id]||{};
+      const shiftCb=document.querySelector(`.shift-cb[data-ds="${ds}"][data-sid="${s.id}"]`);
+      const sel=document.querySelector(`.shift-end-select[data-ds="${ds}"][data-sid="${s.id}"]`);
+      if(shiftCb&&sd.checked) shiftCb.checked=true;
+      if(sel&&sd.end) sel.value=sd.end;
     });
   });
 }
-
 function saveRequestData() {
-  const name = (document.getElementById('req-username').value || '').trim();
-  if (!name) { showToast('名前を入力してください', 'error'); return; }
-  state.currentUser = name;
-  document.getElementById('myshift-username').value = name;
-
-  const wk = state.requestWeek;
-  const dates = getWeekDates(wk);
-  const data = {};
-  dates.forEach(date => {
-    const ds = dateStr(date);
-    const dayOffCb = document.querySelector(`.dayoff-cb[data-ds="${ds}"]`);
-    const dayData = { dayOff: !!(dayOffCb?.checked) };
-    SHIFTS.forEach(s => {
-      const cb = document.querySelector(`.shift-cb[data-ds="${ds}"][data-sid="${s.id}"]`);
-      const sel = document.querySelector(`.shift-end-select[data-ds="${ds}"][data-sid="${s.id}"]`);
-      dayData[s.id] = { checked: !!(cb?.checked), end: sel?.value || s.ends[0] };
+  const name=(document.getElementById('req-username').value||'').trim();
+  if(!name){showToast('名前を入力してください','error');return;}
+  state.currentUser=name; document.getElementById('myshift-username').value=name;
+  const wk=state.requestWeek; const data={};
+  getWeekDates(wk).forEach(date=>{
+    const ds=dateStr(date);
+    const dayOffCb=document.querySelector(`.dayoff-cb[data-ds="${ds}"]`);
+    const dayData={dayOff:!!(dayOffCb?.checked)};
+    SHIFTS.forEach(s=>{
+      const cb=document.querySelector(`.shift-cb[data-ds="${ds}"][data-sid="${s.id}"]`);
+      const sel=document.querySelector(`.shift-end-select[data-ds="${ds}"][data-sid="${s.id}"]`);
+      dayData[s.id]={checked:!!(cb?.checked),end:sel?.value||s.ends[0]};
     });
-    data[ds] = dayData;
+    data[ds]=dayData;
   });
-  storage.set(`req-${weekKey(wk)}-${name}`, data);
-  showToast('希望を保存しました ✓', 'success');
+  storage.set(`req-${weekKey(wk)}-${name}`,data);
+  showToast('希望を保存しました ✓','success');
 }
-
 function clearRequestData() {
-  const name = (document.getElementById('req-username').value || '').trim();
-  if (!name) { showToast('名前を入力してください', 'error'); return; }
-  if (!confirm(`${name} さんの希望をクリアしますか？`)) return;
+  const name=(document.getElementById('req-username').value||'').trim();
+  if(!name){showToast('名前を入力してください','error');return;}
+  if(!confirm(`${name} さんの希望をクリアしますか？`)) return;
   storage.remove(`req-${weekKey(state.requestWeek)}-${name}`);
-  renderRequest();
-  showToast('クリアしました');
+  renderRequest(); showToast('クリアしました');
 }
 
 // ════════════════════════════════════════════
 // PAGE 3: MY SHIFT
 // ════════════════════════════════════════════
 function renderMyShift() {
-  const wk = state.myShiftWeek;
-  const dates = getWeekDates(wk);
-  document.getElementById('myshift-week-label').textContent = formatWeekRange(wk);
-  const name = (document.getElementById('myshift-username').value || '').trim();
+  const wk=state.myShiftWeek; const dates=getWeekDates(wk);
+  document.getElementById('myshift-week-label').textContent=formatWeekRange(wk);
+  const name=(document.getElementById('myshift-username').value||'').trim();
+  if(!name){
+    document.getElementById('myshift-content').innerHTML='<p class="text-muted">名前を入力して検索してください</p>';
+    document.getElementById('myshift-confirmed-content').innerHTML='<p class="text-muted" style="font-size:13px">確定シフトはありません</p>';
+    return;
+  }
+  const reqData=storage.get(`req-${weekKey(wk)}-${name}`) || {};
+  const confData=storage.get(`conf-${weekKey(wk)}`) || {};
 
-  if (!name) {
-    document.getElementById('myshift-content').innerHTML = '<p class="text-muted">名前を入力して検索してください</p>';
-    document.getElementById('myshift-confirmed-content').innerHTML = '<p class="text-muted" style="font-size:13px">確定シフトはありません</p>';
+  // Request view
+  let reqHtml='<div style="display:grid;gap:10px">';
+  if(!storage.get(`req-${weekKey(wk)}-${name}`)) {
+    reqHtml+='<p class="text-muted">この週の希望は提出されていません</p>';
+  } else {
+    dates.forEach((date,i)=>{
+      const ds=dateStr(date); const dd=reqData[ds]||{};
+      const type=getDayType(date);
+      let hc=type==='sat'?'color:#3B82F6':type==='sun'||type==='hol'?'color:#DC2626':'';
+      reqHtml+=`<div class="card" style="padding:13px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <span style="font-weight:700;${hc}">${DAYS_JP[i]}</span>
+          <span style="font-size:12px;color:var(--text-muted)">${date.getMonth()+1}/${date.getDate()}</span>
+          ${isSpecialDay(date)?'<span class="special-badge">特別日</span>':''}
+        </div>`;
+      if(dd.dayOff){
+        reqHtml+='<span style="font-size:13px;color:#DC2626">🏖 休み希望</span>';
+      } else {
+        const checked=SHIFTS.filter(s=>dd[s.id]?.checked);
+        if(!checked.length){reqHtml+='<span class="text-muted" style="font-size:12px">希望なし</span>';}
+        else{checked.forEach(s=>{reqHtml+=`<span class="staff-tag tag-${s.id}" style="margin:2px">${s.name} ${s.start}〜${dd[s.id].end}</span>`;});}
+      }
+      reqHtml+='</div>';
+    });
+  }
+  reqHtml+='</div>';
+  document.getElementById('myshift-content').innerHTML=reqHtml;
+
+  // Confirmed view
+  let confHtml='<div style="display:grid;gap:10px">'; let hasConf=false;
+  dates.forEach((date,i)=>{
+    const ds=dateStr(date); const dayConf=confData[ds]||{};
+    const mine=SHIFTS.filter(s=>(dayConf[s.id]||[]).includes(name));
+    if(mine.length>0){
+      hasConf=true;
+      const type=getDayType(date);
+      let hc=type==='sat'?'color:#3B82F6':type==='sun'||type==='hol'?'color:#DC2626':'';
+      confHtml+=`<div class="card" style="padding:13px;border-left:3px solid #22C55E">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <span style="font-weight:700;${hc}">${DAYS_JP[i]}</span>
+          <span style="font-size:12px;color:var(--text-muted)">${date.getMonth()+1}/${date.getDate()}</span>
+        </div>`;
+      mine.forEach(s=>{
+        const endTime=getStaffEndTime(ds,s.id,name,wk);
+        confHtml+=`<span class="staff-tag tag-${s.id}" style="margin:2px">${s.name} ${s.start}〜${endTime}</span>`;
+      });
+      confHtml+='</div>';
+    }
+  });
+  confHtml+='</div>';
+  document.getElementById('myshift-confirmed-content').innerHTML=hasConf?confHtml:'<p class="text-muted" style="font-size:13px">確定シフトはありません</p>';
+}
+
+// ════════════════════════════════════════════
+// PAGE 4: ADMIN LIST（スタッフ別・時間表示）
+// ════════════════════════════════════════════
+function renderAdminList() {
+  const wk=state.adminListWeek;
+  document.getElementById('admin-list-week-label').textContent=formatWeekRange(wk);
+  const prefix=`req-${weekKey(wk)}-`;
+  const requesters=storage.keys().filter(k=>k.startsWith(prefix)).map(k=>k.slice(prefix.length)).sort();
+  document.getElementById('stat-submitted').textContent=requesters.length;
+
+  const dates=getWeekDates(wk);
+  const el=document.getElementById('admin-list-content');
+
+  if(requesters.length===0){
+    el.innerHTML='<p class="text-muted" style="padding:20px 0">この週の提出者はいません</p>';
     return;
   }
 
-  const reqData = storage.get(`req-${weekKey(wk)}-${name}`) || {};
-  const confData = storage.get(`conf-${weekKey(wk)}`) || {};
+  let html='';
+  requesters.forEach(name=>{
+    const data=storage.get(`req-${weekKey(wk)}-${name}`) || {};
+    html+=`<div class="card" style="margin-bottom:12px">
+      <div style="font-weight:700;font-size:15px;margin-bottom:14px">👤 ${name}</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px">`;
 
-  // Requests
-  let reqHtml = '<div style="display:grid;gap:10px">';
-  if (!storage.get(`req-${weekKey(wk)}-${name}`)) {
-    reqHtml += `<p class="text-muted">この週の希望は提出されていません</p>`;
-  } else {
-    dates.forEach((date, i) => {
-      const ds = dateStr(date);
-      const dayData = reqData[ds] || {};
-      const type = getDayType(date);
-      let hc = type==='sat' ? 'color:#3B82F6' : (type==='sun'||type==='hol' ? 'color:#DC2626' : '');
-      reqHtml += `<div class="card" style="padding:13px">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-          <span style="font-weight:700;${hc}">${DAYS_JP[i]}</span>
-          <span style="font-size:12px;color:var(--text-muted)">${date.getMonth()+1}/${date.getDate()}</span>
-          ${isSpecialDay(date) ? '<span class="special-badge">特別日</span>' : ''}
-        </div>`;
-      if (dayData.dayOff) {
-        reqHtml += '<span style="font-size:13px;color:#DC2626">🏖 休み希望</span>';
+    dates.forEach((date,i)=>{
+      const ds=dateStr(date); const dd=data[ds]||{};
+      const type=getDayType(date);
+      let hc=type==='sat'?'color:#3B82F6':type==='sun'||type==='hol'?'color:#DC2626':'';
+      html+=`<div style="background:var(--bg);border-radius:8px;padding:10px">
+        <div style="font-size:12px;font-weight:600;${hc};margin-bottom:6px">${DAYS_JP[i]} ${date.getMonth()+1}/${date.getDate()}${isSpecialDay(date)?'<span style="color:#D97706;margin-left:4px">★</span>':''}</div>`;
+
+      if(dd.dayOff){
+        html+='<span style="font-size:12px;color:#DC2626;font-weight:500">🏖 休み希望</span>';
       } else {
-        const checked = SHIFTS.filter(s => dayData[s.id]?.checked);
-        if (checked.length === 0) {
-          reqHtml += '<span class="text-muted" style="font-size:12px">希望なし</span>';
-        } else {
-          checked.forEach(s => {
-            reqHtml += `<span class="staff-tag tag-${s.id}" style="margin:2px">${s.name} ${s.start}〜${dayData[s.id].end}</span>`;
+        const checked=SHIFTS.filter(s=>dd[s.id]?.checked);
+        if(!checked.length){html+='<span style="font-size:11px;color:#A8A29E">希望なし</span>';}
+        else{
+          checked.forEach(s=>{
+            html+=`<div style="margin-bottom:4px">
+              <span class="staff-tag tag-${s.id}" style="font-size:10px">${s.name}</span>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);margin-top:2px;padding-left:2px">
+                ${s.start} 〜 ${dd[s.id].end}
+              </div>
+            </div>`;
           });
         }
       }
-      reqHtml += '</div>';
+      html+='</div>';
     });
-  }
-  reqHtml += '</div>';
-  document.getElementById('myshift-content').innerHTML = reqHtml;
-
-  // Confirmed
-  let confHtml = '<div style="display:grid;gap:10px">';
-  let hasConf = false;
-  dates.forEach((date, i) => {
-    const ds = dateStr(date);
-    const dayConf = confData[ds] || {};
-    const mine = SHIFTS.filter(s => (dayConf[s.id]||[]).includes(name));
-    if (mine.length > 0) {
-      hasConf = true;
-      const type = getDayType(date);
-      let hc = type==='sat' ? 'color:#3B82F6' : (type==='sun'||type==='hol' ? 'color:#DC2626' : '');
-      confHtml += `<div class="card" style="padding:13px;border-left:3px solid #22C55E">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-          <span style="font-weight:700;${hc}">${DAYS_JP[i]}</span>
-          <span style="font-size:12px;color:var(--text-muted)">${date.getMonth()+1}/${date.getDate()}</span>
-        </div>
-        ${mine.map(s => `<span class="staff-tag tag-${s.id}" style="margin:2px">${s.name} ${s.start}〜</span>`).join('')}
-      </div>`;
-    }
+    html+='</div></div>';
   });
-  confHtml += '</div>';
-  document.getElementById('myshift-confirmed-content').innerHTML = hasConf ? confHtml : '<p class="text-muted" style="font-size:13px">確定シフトはありません</p>';
+  el.innerHTML=html;
 }
 
 // ════════════════════════════════════════════
-// PAGE 4: ADMIN LIST
+// PAGE 5: ADMIN CONFIRM（バッティング検出・退勤時間編集）
 // ════════════════════════════════════════════
-function renderAdminList() {
-  const wk = state.adminListWeek;
-  document.getElementById('admin-list-week-label').textContent = formatWeekRange(wk);
-  const prefix = `req-${weekKey(wk)}-`;
-  const requesters = storage.keys().filter(k => k.startsWith(prefix)).map(k => k.slice(prefix.length)).sort();
-  document.getElementById('stat-submitted').textContent = requesters.length;
-
-  if (state.adminListTab === 'matrix') {
-    renderAdminMatrix(wk, requesters);
-  } else {
-    renderAdminByStaff(wk, requesters);
-  }
-}
-
-function renderAdminMatrix(wk, requesters) {
-  const dates = getWeekDates(wk);
-  const el = document.getElementById('admin-list-content');
-  if (requesters.length === 0) { el.innerHTML = '<p class="text-muted" style="padding:20px 0">この週の提出者はいません</p>'; return; }
-
-  let html = '<div style="overflow-x:auto"><table class="shift-table matrix-table"><thead>';
-  // Row 1: Day headers (colspan = number of shifts)
-  html += '<tr><th rowspan="2" style="min-width:80px">名前</th>';
-  dates.forEach((d, i) => {
-    const type = getDayType(d);
-    let st = type==='sat'?'color:#3B82F6':type==='sun'||type==='hol'?'color:#DC2626':'';
-    html += `<th colspan="${SHIFTS.length}" style="${st}">${DAYS_JP[i]}<br><small style="font-family:'JetBrains Mono',monospace">${d.getMonth()+1}/${d.getDate()}</small>${isSpecialDay(d)?'<br><span style="font-size:9px;color:#D97706">★</span>':''}</th>`;
-  });
-  html += '</tr><tr>';
-  dates.forEach(() => {
-    SHIFTS.forEach(s => {
-      html += `<th><span class="staff-tag tag-${s.id}" style="font-size:9px;padding:1px 5px">${s.name}</span></th>`;
-    });
-  });
-  html += '</tr></thead><tbody>';
-
-  requesters.forEach(name => {
-    const data = storage.get(`req-${weekKey(wk)}-${name}`) || {};
-    html += `<tr><td style="font-weight:500;text-align:left;padding:8px 10px;white-space:nowrap">${name}</td>`;
-    dates.forEach(date => {
-      const ds = dateStr(date);
-      const dayData = data[ds] || {};
-      SHIFTS.forEach(s => {
-        if (dayData.dayOff) {
-          html += `<td style="background:#FEF2F2;text-align:center" title="休み希望">🏖</td>`;
-        } else if (dayData[s.id]?.checked) {
-          html += `<td style="text-align:center"><span class="req-dot" style="background:var(--${s.id})" title="${s.name} 希望あり"></span></td>`;
-        } else {
-          html += '<td></td>';
-        }
-      });
-    });
-    html += '</tr>';
-  });
-
-  html += '</tbody></table></div>';
-  el.innerHTML = html;
-}
-
-function renderAdminByStaff(wk, requesters) {
-  const dates = getWeekDates(wk);
-  const el = document.getElementById('admin-list-content');
-  if (requesters.length === 0) { el.innerHTML = '<p class="text-muted" style="padding:20px 0">この週の提出者はいません</p>'; return; }
-
-  let html = '';
-  requesters.forEach(name => {
-    const data = storage.get(`req-${weekKey(wk)}-${name}`) || {};
-    html += `<div class="card" style="margin-bottom:12px">
-      <div style="font-weight:700;font-size:14px;margin-bottom:12px">👤 ${name}</div>
-      <div style="display:flex;flex-wrap:wrap;gap:12px">`;
-    dates.forEach((date, i) => {
-      const ds = dateStr(date);
-      const dayData = data[ds] || {};
-      const type = getDayType(date);
-      let hc = type==='sat'?'color:#3B82F6':type==='sun'||type==='hol'?'color:#DC2626':'';
-      html += `<div style="min-width:70px">
-        <div style="font-size:11px;font-weight:600;${hc};margin-bottom:4px">${DAYS_JP[i]} ${date.getMonth()+1}/${date.getDate()}</div>`;
-      if (dayData.dayOff) {
-        html += '<span style="font-size:11px;color:#DC2626">🏖 休み</span>';
-      } else {
-        const checked = SHIFTS.filter(s => dayData[s.id]?.checked);
-        if (!checked.length) { html += '<span style="font-size:11px;color:#A8A29E">-</span>'; }
-        else { checked.forEach(s => { html += `<span class="staff-tag tag-${s.id}" style="font-size:9px;margin:1px;display:block">${s.name}</span>`; }); }
-      }
-      html += '</div>';
-    });
-    html += '</div></div>';
-  });
-  el.innerHTML = html;
-}
-
-// ════════════════════════════════════════════
-// PAGE 5: ADMIN CONFIRM
-// ════════════════════════════════════════════
-let dropdownInfo = null; // { ds, shiftId, wk }
+let dropdownInfo=null;
+let endEditInfo=null;
 
 function getQuota() {
   return storage.get('quota-rules') || {
-    weekday: { s1:2, s2:2, s3:2, s4:2, s5:1 },
-    special: { s1:3, s2:3, s3:3, s4:3, s5:2 }
+    weekday:{s1:2,s2:2,s3:2,s4:2,s5:1},
+    special:{s1:3,s2:3,s3:3,s4:3,s5:2}
   };
 }
 
 function renderAdminConfirm() {
-  const wk = state.adminConfirmWeek;
-  const dates = getWeekDates(wk);
-  document.getElementById('confirm-week-label').textContent = formatWeekRange(wk);
-  const confData = storage.get(`conf-${weekKey(wk)}`) || {};
-  const quota = getQuota();
+  const wk=state.adminConfirmWeek; const dates=getWeekDates(wk);
+  document.getElementById('confirm-week-label').textContent=formatWeekRange(wk);
+  const confData=storage.get(`conf-${weekKey(wk)}`) || {};
+  const quota=getQuota();
 
   // Stats
-  let totalReq = 0, totalFilled = 0;
-  dates.forEach(date => {
-    const ds = dateStr(date);
-    const q = isSpecialDay(date) ? quota.special : quota.weekday;
-    const dayConf = confData[ds] || {};
-    SHIFTS.forEach(s => {
-      totalReq += q[s.id]||0;
-      totalFilled += Math.min((dayConf[s.id]||[]).length, q[s.id]||0);
+  let totalReq=0,totalFilled=0;
+  dates.forEach(date=>{
+    const ds=dateStr(date); const q=isSpecialDay(date)?quota.special:quota.weekday;
+    const dc=confData[ds]||{};
+    SHIFTS.forEach(s=>{totalReq+=q[s.id]||0;totalFilled+=Math.min((dc[s.id]||[]).length,q[s.id]||0);});
+  });
+  const fillRate=totalReq>0?Math.round(totalFilled/totalReq*100):100;
+  const shortage=Math.max(0,totalReq-totalFilled);
+  const fillEl=document.getElementById('stat-fill-rate');
+  fillEl.textContent=fillRate+'%';
+  fillEl.style.color=fillRate>=90?'#22C55E':fillRate>=60?'#F59E0B':'#EF4444';
+  document.getElementById('stat-shortage').textContent=shortage;
+
+  // Conflict detection across all days
+  let allConflicts=[];
+  dates.forEach(date=>{
+    const ds=dateStr(date);
+    const conflicts=detectConflicts(ds,confData,wk);
+    Object.entries(conflicts).forEach(([name,shiftIds])=>{
+      const shiftNames=shiftIds.map(id=>SHIFTS.find(s=>s.id===id)?.name||id);
+      allConflicts.push({date,name,shiftNames,ds});
     });
   });
-  const fillRate = totalReq > 0 ? Math.round(totalFilled/totalReq*100) : 100;
-  const shortage = Math.max(0, totalReq - totalFilled);
-  const fillEl = document.getElementById('stat-fill-rate');
-  fillEl.textContent = fillRate + '%';
-  fillEl.style.color = fillRate >= 90 ? '#22C55E' : fillRate >= 60 ? '#F59E0B' : '#EF4444';
-  document.getElementById('stat-shortage').textContent = shortage;
+
+  // Conflict banner
+  const conflictContainer=document.getElementById('conflict-container');
+  if(allConflicts.length>0){
+    let cb=`<div class="conflict-banner">
+      <span style="font-size:18px;flex-shrink:0">⚠️</span>
+      <div><div style="font-weight:600;margin-bottom:6px">時間バッティングが検出されました（退勤時間を調整してください）</div>
+      <div class="conflict-list">`;
+    allConflicts.forEach(c=>{
+      cb+=`<div style="margin-bottom:3px">・${c.date.getMonth()+1}/${c.date.getDate()} ${c.name} → ${c.shiftNames.join(' と ')}</div>`;
+    });
+    cb+='</div></div></div>';
+    conflictContainer.innerHTML=cb;
+  } else {
+    conflictContainer.innerHTML='';
+  }
 
   renderQuotaControls(quota);
 
-  // Get requesters for dropdowns
-  const prefix = `req-${weekKey(wk)}-`;
-  const requesters = storage.keys().filter(k => k.startsWith(prefix)).map(k => k.slice(prefix.length)).sort();
+  const prefix=`req-${weekKey(wk)}-`;
+  const requesters=storage.keys().filter(k=>k.startsWith(prefix)).map(k=>k.slice(prefix.length)).sort();
 
-  // Confirm table
-  let html = '<div class="shift-table-wrapper"><table class="shift-table"><thead><tr>';
-  html += '<th class="day-col">曜日</th>';
-  SHIFTS.forEach(s => {
-    html += `<th><span class="staff-tag tag-${s.id}">${s.name}</span><br><small style="font-family:'JetBrains Mono',monospace;color:var(--text-muted);font-size:10px">${s.start}〜</small></th>`;
+  // Build conflict sets for highlighting
+  const conflictMap={}; // { `${ds}-${shiftId}-${name}`: true }
+  allConflicts.forEach(c=>{
+    const dsConf=detectConflicts(c.ds,confData,wk);
+    Object.entries(dsConf).forEach(([name,shiftIds])=>{
+      shiftIds.forEach(sid=>{ conflictMap[`${c.ds}-${sid}-${name}`]=true; });
+    });
   });
-  html += '</tr></thead><tbody>';
 
-  dates.forEach((date, i) => {
-    const ds = dateStr(date);
-    const type = getDayType(date);
-    const isSpec = isSpecialDay(date);
-    const q = isSpec ? quota.special : quota.weekday;
-    const dayConf = confData[ds] || {};
-    let cls = '';
-    if (type==='sat') cls='sat'; else if (type==='sun'||type==='hol') cls='sun';
+  // Table
+  let html='<div class="shift-table-wrapper"><table class="shift-table"><thead><tr>';
+  html+='<th class="day-col">曜日</th>';
+  SHIFTS.forEach(s=>{
+    html+=`<th><span class="staff-tag tag-${s.id}">${s.name}</span><br><small class="time-range" style="color:var(--text-muted)">${s.start}〜</small></th>`;
+  });
+  html+='</tr></thead><tbody>';
 
-    html += '<tr>';
-    html += `<th class="day-header ${cls}" style="font-weight:600;white-space:nowrap">
-      ${DAYS_JP[i]}<br>
-      <small style="font-family:'JetBrains Mono',monospace;font-size:10px">${date.getMonth()+1}/${date.getDate()}</small>
-      ${isSpec ? '<br><span style="font-size:9px;color:#D97706">★</span>' : ''}
+  dates.forEach((date,i)=>{
+    const ds=dateStr(date); const type=getDayType(date);
+    const isSpec=isSpecialDay(date); const q=isSpec?quota.special:quota.weekday;
+    const dayConf=confData[ds]||{};
+    let cls=type==='sat'?'sat':(type==='sun'||type==='hol'?'sun':'');
+
+    html+='<tr>';
+    html+=`<th class="day-header ${cls}" style="white-space:nowrap;font-weight:600">
+      ${DAYS_JP[i]}<br><small class="time-range">${date.getMonth()+1}/${date.getDate()}</small>
+      ${isSpec?'<br><span style="font-size:9px;color:#D97706">★</span>':''}
     </th>`;
 
-    SHIFTS.forEach(s => {
-      const assigned = dayConf[s.id] || [];
-      const needed = q[s.id] || 0;
-      const pct = needed > 0 ? Math.min(100, assigned.length/needed*100) : 100;
-      const barCls = assigned.length >= needed ? 'ok' : assigned.length >= Math.ceil(needed/2) ? 'warn' : 'bad';
-      const isFull = assigned.length >= needed;
+    SHIFTS.forEach(s=>{
+      const assigned=dayConf[s.id]||[];
+      const needed=q[s.id]||0;
+      const pct=needed>0?Math.min(100,assigned.length/needed*100):100;
+      const barCls=assigned.length>=needed?'ok':assigned.length>=Math.ceil(needed/2)?'warn':'bad';
 
-      html += `<td class="shift-cell confirm-cell" data-ds="${ds}" data-sid="${s.id}" data-wk="${weekKey(wk)}">`;
-      assigned.forEach(name => {
-        html += `<span class="staff-tag tag-${s.id}-light remove-tag" data-remove="${name}" data-ds="${ds}" data-sid="${s.id}" title="クリックで解除">${name} ✕</span>`;
+      html+=`<td class="shift-cell confirm-cell" data-ds="${ds}" data-sid="${s.id}" data-wk="${weekKey(wk)}">`;
+      assigned.forEach(name=>{
+        const endTime=getStaffEndTime(ds,s.id,name,wk);
+        const isConflict=conflictMap[`${ds}-${s.id}-${name}`];
+        html+=`<div style="display:inline-flex;align-items:center;margin:2px;gap:2px">
+          <span class="staff-tag tag-${s.id}-light remove-tag ${isConflict?'tag-conflict':''}"
+            data-remove="${name}" data-ds="${ds}" data-sid="${s.id}"
+            title="${isConflict?'⚠ 時間バッティングあり':'クリックで解除'}">
+            ${name}${isConflict?' ⚠':''}
+          </span>
+          <button class="edit-end-btn" data-name="${name}" data-ds="${ds}" data-sid="${s.id}" title="退勤時間を変更">✏</button>
+          <small class="time-range" style="font-size:9px;color:var(--text-muted)">${s.start}〜${endTime}</small>
+        </div>`;
       });
-      html += `<div style="margin-top:4px">
+
+      html+=`<div style="margin-top:4px">
         <div style="font-size:10px;color:var(--text-muted);font-family:'JetBrains Mono',monospace">${assigned.length}/${needed}</div>
         <div class="fill-bar-wrap"><div class="fill-bar ${barCls}" style="width:${pct}%"></div></div>
       </div>`;
-      if (!isFull) {
-        html += `<div class="cell-add-hint">＋ 追加</div>`;
-      }
-      html += '</td>';
+      if(assigned.length<needed) html+=`<div class="cell-add-hint">＋ 追加</div>`;
+      html+='</td>';
     });
-    html += '</tr>';
+    html+='</tr>';
   });
+  html+='</tbody></table></div>';
+  document.getElementById('confirm-table-container').innerHTML=html;
 
-  html += '</tbody></table></div>';
-  document.getElementById('confirm-table-container').innerHTML = html;
-
-  // Bind events
-  document.querySelectorAll('.confirm-cell').forEach(cell => {
-    cell.addEventListener('click', e => {
-      const removeTag = e.target.closest('[data-remove]');
-      if (removeTag) {
-        e.stopPropagation();
-        removeFromShift(removeTag.dataset.ds, removeTag.dataset.sid, removeTag.dataset.remove, wk);
-        return;
-      }
-      openShiftDropdown(cell, cell.dataset.ds, cell.dataset.sid, requesters, wk);
+  // Bind confirm-cell click
+  document.querySelectorAll('.confirm-cell').forEach(cell=>{
+    cell.addEventListener('click',e=>{
+      const removeTag=e.target.closest('[data-remove]');
+      if(removeTag){e.stopPropagation();removeFromShift(removeTag.dataset.ds,removeTag.dataset.sid,removeTag.dataset.remove,wk);return;}
+      const editBtn=e.target.closest('.edit-end-btn');
+      if(editBtn){e.stopPropagation();openEndEditPopup(editBtn,editBtn.dataset.ds,editBtn.dataset.sid,editBtn.dataset.name,wk);return;}
+      openShiftDropdown(cell,cell.dataset.ds,cell.dataset.sid,requesters,wk);
     });
   });
 }
 
 function renderQuotaControls(quota) {
-  let html = '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:18px">';
-  ['weekday','special'].forEach(type => {
-    html += `<div class="card" style="flex:1;min-width:220px;padding:16px">
+  let html='<div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:18px">';
+  ['weekday','special'].forEach(type=>{
+    html+=`<div class="card" style="flex:1;min-width:220px;padding:16px">
       <div style="font-weight:600;font-size:13px;margin-bottom:12px">${type==='weekday'?'📆 平日':'🌟 特別日（土日祝・GW・年末年始）'} 必要人数</div>`;
-    SHIFTS.forEach(s => {
-      html += `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+    SHIFTS.forEach(s=>{
+      html+=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
         <span class="shift-name-badge tag-${s.id}" style="font-size:10px;min-width:68px">${s.name}</span>
         <div class="quota-control">
           <button class="quota-btn" onclick="adjustQuota('${type}','${s.id}',-1)">−</button>
@@ -1242,323 +1243,252 @@ function renderQuotaControls(quota) {
         </div>
       </div>`;
     });
-    html += '</div>';
+    html+='</div>';
   });
-  html += '</div>';
-  document.getElementById('quota-controls-container').innerHTML = html;
+  html+='</div>';
+  document.getElementById('quota-controls-container').innerHTML=html;
 }
 
-function adjustQuota(type, shiftId, delta) {
-  const quota = getQuota();
-  quota[type][shiftId] = Math.max(0, (quota[type][shiftId]||0) + delta);
-  storage.set('quota-rules', quota);
-  const el = document.getElementById(`quota-${type}-${shiftId}`);
-  if (el) el.textContent = quota[type][shiftId];
-  // Re-render confirm table (stats & fill bars)
+function adjustQuota(type,shiftId,delta) {
+  const quota=getQuota();
+  quota[type][shiftId]=Math.max(0,(quota[type][shiftId]||0)+delta);
+  storage.set('quota-rules',quota);
   renderAdminConfirm();
 }
 
-function openShiftDropdown(cell, ds, shiftId, requesters, wk) {
-  closeDropdown();
-  const confData = storage.get(`conf-${weekKey(wk)}`) || {};
-  const assigned = (confData[ds]||{})[shiftId] || [];
+// ── End time edit popup ──
+function openEndEditPopup(btn,ds,shiftId,name,wk) {
+  closeEndEditPopup(); closeDropdown();
+  const shift=SHIFTS.find(s=>s.id===shiftId);
+  const currentEnd=getStaffEndTime(ds,shiftId,name,wk);
+  const opts=shift.ends.map(e=>`<option value="${e}"${e===currentEnd?' selected':''}>${e}</option>`).join('');
 
-  // Build candidate list (have request for this shift)
-  const withRequest = requesters.filter(name => {
-    const d = storage.get(`req-${weekKey(wk)}-${name}`) || {};
-    const dayD = d[ds] || {};
-    return !dayD.dayOff && dayD[shiftId]?.checked;
+  const popup=document.createElement('div');
+  popup.className='end-edit-popup'; popup.id='end-edit-popup';
+  popup.innerHTML=`
+    <label>退勤時間を変更：<strong>${name}</strong></label>
+    <select id="end-edit-select">${opts}</select>
+    <div class="btn-row">
+      <button class="btn btn-secondary btn-sm" id="end-edit-cancel">キャンセル</button>
+      <button class="btn btn-primary btn-sm" id="end-edit-ok">保存</button>
+    </div>`;
+
+  // Position near button
+  const cell=btn.closest('.confirm-cell');
+  cell.style.position='relative';
+  cell.appendChild(popup);
+  endEditInfo={ds,shiftId,name,wk};
+
+  document.getElementById('end-edit-ok').addEventListener('click',e=>{
+    e.stopPropagation();
+    const newEnd=document.getElementById('end-edit-select').value;
+    setStaffEndOverride(ds,shiftId,name,newEnd,wk);
+    showToast(`${name} の退勤時間を ${newEnd} に変更しました`,'success');
+    closeEndEditPopup(); renderAdminConfirm();
   });
+  document.getElementById('end-edit-cancel').addEventListener('click',e=>{
+    e.stopPropagation(); closeEndEditPopup();
+  });
+  setTimeout(()=>document.addEventListener('click',closeEndEditPopup,{once:true}),0);
+}
+function closeEndEditPopup() {
+  const p=document.getElementById('end-edit-popup');
+  if(p) p.remove(); endEditInfo=null;
+}
 
-  // All requesters, assigned first, then with-request, then rest
-  const ordered = [
-    ...assigned,
-    ...withRequest.filter(n => !assigned.includes(n)),
-    ...requesters.filter(n => !assigned.includes(n) && !withRequest.includes(n))
-  ];
+// ── Assign dropdown ──
+function openShiftDropdown(cell,ds,shiftId,requesters,wk) {
+  closeDropdown(); closeEndEditPopup();
+  const confData=storage.get(`conf-${weekKey(wk)}`) || {};
+  const assigned=(confData[ds]||{})[shiftId]||[];
+  const withReq=requesters.filter(name=>{
+    const d=storage.get(`req-${weekKey(wk)}-${name}`) || {};
+    const dd=d[ds]||{};
+    return !dd.dayOff && dd[shiftId]?.checked;
+  });
+  const ordered=[...assigned,...withReq.filter(n=>!assigned.includes(n)),...requesters.filter(n=>!assigned.includes(n)&&!withReq.includes(n))];
 
-  let ddHtml = `<div id="cell-dropdown" class="dropdown-menu">`;
-  if (ordered.length === 0) {
-    ddHtml += '<div style="padding:12px;color:var(--text-muted);font-size:12px">提出者なし</div>';
-  }
-  ordered.forEach(name => {
-    const isAssigned = assigned.includes(name);
-    const hasReq = withRequest.includes(name);
-    ddHtml += `<div class="dropdown-item ${isAssigned?'assigned':''}" data-name="${name}" data-ds="${ds}" data-sid="${shiftId}">
-      <span class="dropdown-check">${isAssigned ? '✓' : ''}</span>
+  let ddHtml=`<div id="cell-dropdown" class="dropdown-menu">`;
+  if(!ordered.length) ddHtml+='<div style="padding:12px;color:var(--text-muted);font-size:12px">提出者なし</div>';
+  ordered.forEach(name=>{
+    const isAss=assigned.includes(name); const hasReq=withReq.includes(name);
+    const endTime=hasReq||isAss?getStaffEndTime(ds,shiftId,name,wk):'';
+    ddHtml+=`<div class="dropdown-item ${isAss?'assigned':''}" data-name="${name}" data-ds="${ds}" data-sid="${shiftId}">
+      <span class="dropdown-check">${isAss?'✓':''}</span>
       <span>${name}</span>
-      ${hasReq ? '<span style="margin-left:auto;font-size:10px;color:#22C55E;white-space:nowrap">希望あり</span>' : ''}
+      ${endTime?`<span class="time-range" style="margin-left:auto;color:var(--text-muted)">〜${endTime}</span>`:''}
+      ${hasReq?'<span style="font-size:9px;color:#22C55E;background:#F0FDF4;border-radius:4px;padding:1px 4px">希望</span>':''}
     </div>`;
   });
-  ddHtml += '</div>';
+  ddHtml+='</div>';
 
-  cell.style.position = 'relative';
-  cell.insertAdjacentHTML('beforeend', ddHtml);
-  dropdownInfo = { ds, shiftId, wk };
+  cell.style.position='relative';
+  cell.insertAdjacentHTML('beforeend',ddHtml);
+  dropdownInfo={ds,shiftId,wk};
 
-  document.querySelectorAll('#cell-dropdown .dropdown-item').forEach(item => {
-    item.addEventListener('click', e => {
-      e.stopPropagation();
-      toggleAssignment(item.dataset.ds, item.dataset.sid, item.dataset.name, wk);
+  document.querySelectorAll('#cell-dropdown .dropdown-item').forEach(item=>{
+    item.addEventListener('click',e=>{
+      e.stopPropagation(); toggleAssignment(item.dataset.ds,item.dataset.sid,item.dataset.name,wk);
     });
   });
-
-  setTimeout(() => {
-    document.addEventListener('click', closeDropdown, { once: true });
-  }, 0);
+  setTimeout(()=>document.addEventListener('click',closeDropdown,{once:true}),0);
 }
-
 function closeDropdown() {
-  const dd = document.getElementById('cell-dropdown');
-  if (dd) dd.remove();
-  dropdownInfo = null;
+  const dd=document.getElementById('cell-dropdown'); if(dd)dd.remove(); dropdownInfo=null;
 }
-
-function toggleAssignment(ds, shiftId, name, wk) {
-  const key = `conf-${weekKey(wk)}`;
-  const confData = storage.get(key) || {};
-  if (!confData[ds]) confData[ds] = {};
-  if (!confData[ds][shiftId]) confData[ds][shiftId] = [];
-  const idx = confData[ds][shiftId].indexOf(name);
-  if (idx === -1) {
-    confData[ds][shiftId].push(name);
-    showToast(`${name} をアサインしました`, 'success');
-  } else {
-    confData[ds][shiftId].splice(idx, 1);
-    showToast(`${name} の割り当てを解除しました`);
-  }
-  storage.set(key, confData);
-  closeDropdown();
-  renderAdminConfirm();
+function toggleAssignment(ds,shiftId,name,wk) {
+  const key=`conf-${weekKey(wk)}`;
+  const confData=storage.get(key)||{};
+  if(!confData[ds])confData[ds]={};
+  if(!confData[ds][shiftId])confData[ds][shiftId]=[];
+  const idx=confData[ds][shiftId].indexOf(name);
+  if(idx===-1){confData[ds][shiftId].push(name);showToast(`${name} をアサインしました`,'success');}
+  else{confData[ds][shiftId].splice(idx,1);showToast(`${name} の割り当てを解除しました`);}
+  storage.set(key,confData); closeDropdown(); renderAdminConfirm();
 }
-
-function removeFromShift(ds, shiftId, name, wk) {
-  const key = `conf-${weekKey(wk)}`;
-  const confData = storage.get(key) || {};
-  if (!confData[ds]?.[shiftId]) return;
-  confData[ds][shiftId] = confData[ds][shiftId].filter(n => n !== name);
-  storage.set(key, confData);
-  showToast(`${name} の割り当てを解除しました`);
-  renderAdminConfirm();
+function removeFromShift(ds,shiftId,name,wk) {
+  const key=`conf-${weekKey(wk)}`;
+  const confData=storage.get(key)||{};
+  if(!confData[ds]?.[shiftId]) return;
+  confData[ds][shiftId]=confData[ds][shiftId].filter(n=>n!==name);
+  storage.set(key,confData); showToast(`${name} の割り当てを解除しました`); renderAdminConfirm();
 }
-
 function autoAssign() {
-  const wk = state.adminConfirmWeek;
-  const dates = getWeekDates(wk);
-  const quota = getQuota();
-  const key = `conf-${weekKey(wk)}`;
-  const confData = storage.get(key) || {};
-  const prefix = `req-${weekKey(wk)}-`;
-  const requesters = storage.keys().filter(k => k.startsWith(prefix)).map(k => k.slice(prefix.length));
-
-  if (requesters.length === 0) { showToast('希望提出者がいません', 'error'); return; }
-
-  let totalAdded = 0;
-  dates.forEach(date => {
-    const ds = dateStr(date);
-    const isSpec = isSpecialDay(date);
-    const q = isSpec ? quota.special : quota.weekday;
-    if (!confData[ds]) confData[ds] = {};
-    SHIFTS.forEach(s => {
-      if (!confData[ds][s.id]) confData[ds][s.id] = [];
-      const current = confData[ds][s.id];
-      const slots = (q[s.id]||0) - current.length;
-      if (slots <= 0) return;
-      const candidates = requesters.filter(name => {
-        if (current.includes(name)) return false;
-        const d = storage.get(`req-${weekKey(wk)}-${name}`) || {};
-        const dayD = d[ds] || {};
-        return !dayD.dayOff && dayD[s.id]?.checked;
-      }).sort(() => Math.random() - 0.5);
-      const toAdd = candidates.slice(0, slots);
-      toAdd.forEach(n => { current.push(n); totalAdded++; });
+  const wk=state.adminConfirmWeek; const dates=getWeekDates(wk); const quota=getQuota();
+  const key=`conf-${weekKey(wk)}`; const confData=storage.get(key)||{};
+  const prefix=`req-${weekKey(wk)}-`;
+  const requesters=storage.keys().filter(k=>k.startsWith(prefix)).map(k=>k.slice(prefix.length));
+  if(!requesters.length){showToast('希望提出者がいません','error');return;}
+  let totalAdded=0;
+  dates.forEach(date=>{
+    const ds=dateStr(date); const q=isSpecialDay(date)?quota.special:quota.weekday;
+    if(!confData[ds])confData[ds]={};
+    SHIFTS.forEach(s=>{
+      if(!confData[ds][s.id])confData[ds][s.id]=[];
+      const cur=confData[ds][s.id]; const slots=(q[s.id]||0)-cur.length; if(slots<=0) return;
+      const cands=requesters.filter(name=>{
+        if(cur.includes(name)) return false;
+        const d=storage.get(`req-${weekKey(wk)}-${name}`)||{};
+        const dd=d[ds]||{};
+        return !dd.dayOff && dd[s.id]?.checked;
+      }).sort(()=>Math.random()-.5);
+      cands.slice(0,slots).forEach(n=>{cur.push(n);totalAdded++;});
     });
   });
-
-  storage.set(key, confData);
-  showToast(`${totalAdded}件の自動割り当てを実施しました`, 'success');
-  renderAdminConfirm();
+  storage.set(key,confData); showToast(`${totalAdded}件の自動割り当てを実施しました`,'success'); renderAdminConfirm();
 }
-
 function clearConfirm() {
-  if (!confirm('この週のシフト確定をすべてクリアしますか？')) return;
+  if(!confirm('この週のシフト確定をすべてクリアしますか？')) return;
   storage.remove(`conf-${weekKey(state.adminConfirmWeek)}`);
-  showToast('クリアしました');
-  renderAdminConfirm();
+  storage.remove(`conf-ends-${weekKey(state.adminConfirmWeek)}`);
+  showToast('クリアしました'); renderAdminConfirm();
 }
 
 // ════════════════════════════════════════════
 // BUILD UI
 // ════════════════════════════════════════════
 function buildSidebar() {
-  const nav = document.getElementById('sidebar-nav');
-  nav.innerHTML = NAV_ITEMS.map(item =>
+  const nav=document.getElementById('sidebar-nav');
+  nav.innerHTML=NAV_ITEMS.map(item=>
     `<div class="nav-item${item.adminOnly?' disabled':''}" data-page="${item.id}">
-      <span class="nav-icon">${item.icon}</span>
-      <span>${item.label}</span>
+      <span class="nav-icon">${item.icon}</span><span>${item.label}</span>
     </div>`
   ).join('');
-  nav.querySelectorAll('.nav-item').forEach(el => {
-    el.addEventListener('click', () => navigate(el.dataset.page));
-  });
+  nav.querySelectorAll('.nav-item').forEach(el=>el.addEventListener('click',()=>navigate(el.dataset.page)));
 }
-
 function buildBottomNav() {
-  const nav = document.getElementById('bottom-nav');
-  nav.innerHTML = NAV_ITEMS.map(item =>
+  const nav=document.getElementById('bottom-nav');
+  nav.innerHTML=NAV_ITEMS.map(item=>
     `<div class="bottom-nav-item${item.adminOnly?' disabled':''}" data-page="${item.id}">
-      <span class="bottom-nav-icon">${item.icon}</span>
-      <span>${item.label}</span>
+      <span class="bottom-nav-icon">${item.icon}</span><span>${item.label}</span>
     </div>`
   ).join('');
-  nav.querySelectorAll('.bottom-nav-item').forEach(el => {
-    el.addEventListener('click', () => navigate(el.dataset.page));
-  });
+  nav.querySelectorAll('.bottom-nav-item').forEach(el=>el.addEventListener('click',()=>navigate(el.dataset.page)));
 }
 
 // ════════════════════════════════════════════
 // INIT
 // ════════════════════════════════════════════
 function init() {
-  buildSidebar();
-  buildBottomNav();
+  buildSidebar(); buildBottomNav();
 
-  // Mode toggle
-  document.getElementById('btn-mode-staff').addEventListener('click', () => {
-    if (!state.isAdmin) return;
-    exitAdminMode();
-  });
-  document.getElementById('btn-mode-admin').addEventListener('click', () => {
-    if (state.isAdmin) return;
-    showAuthModal();
-  });
+  // PC mode toggle
+  document.getElementById('btn-mode-staff').addEventListener('click',()=>{if(state.isAdmin)exitAdminMode();});
+  document.getElementById('btn-mode-admin').addEventListener('click',()=>{if(!state.isAdmin)showAuthModal();});
+
+  // Mobile mode toggle
+  document.getElementById('mbtn-staff').addEventListener('click',()=>{if(state.isAdmin)exitAdminMode();});
+  document.getElementById('mbtn-admin').addEventListener('click',()=>{if(!state.isAdmin)showAuthModal();});
+  document.getElementById('mbtn-logout').addEventListener('click',exitAdminMode);
 
   // Auth modal
-  document.getElementById('auth-submit').addEventListener('click', submitAuth);
-  document.getElementById('auth-cancel').addEventListener('click', cancelAuth);
-  document.getElementById('auth-password').addEventListener('keydown', e => {
-    if (e.key==='Enter') submitAuth();
-    if (e.key==='Escape') cancelAuth();
-  });
+  document.getElementById('auth-submit').addEventListener('click',submitAuth);
+  document.getElementById('auth-cancel').addEventListener('click',cancelAuth);
+  document.getElementById('auth-password').addEventListener('keydown',e=>{if(e.key==='Enter')submitAuth();if(e.key==='Escape')cancelAuth();});
 
-  // Setup modal (no cancel)
-  document.getElementById('setup-submit').addEventListener('click', submitSetup);
-  ['setup-pw1','setup-pw2'].forEach(id => {
-    document.getElementById(id).addEventListener('keydown', e => { if (e.key==='Enter') submitSetup(); });
-  });
+  // Setup modal
+  document.getElementById('setup-submit').addEventListener('click',submitSetup);
+  ['setup-pw1','setup-pw2'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')submitSetup();}));
 
   // Change password modal
-  document.getElementById('cp-submit').addEventListener('click', submitChangePw);
-  document.getElementById('cp-cancel').addEventListener('click', () => closeModal('modal-change-pw'));
-  ['cp-current','cp-new','cp-confirm'].forEach(id => {
-    document.getElementById(id).addEventListener('keydown', e => {
-      if (e.key==='Enter') submitChangePw();
-      if (e.key==='Escape') closeModal('modal-change-pw');
-    });
-  });
+  document.getElementById('cp-submit').addEventListener('click',submitChangePw);
+  document.getElementById('cp-cancel').addEventListener('click',()=>closeModal('modal-change-pw'));
+  ['cp-current','cp-new','cp-confirm'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')submitChangePw();if(e.key==='Escape')closeModal('modal-change-pw');}));
 
-  // Password show/hide toggles
-  document.querySelectorAll('.pw-toggle').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const input = btn.previousElementSibling;
-      const isHidden = input.type === 'password';
-      input.type = isHidden ? 'text' : 'password';
-      btn.textContent = isHidden ? '🙈' : '👁';
-    });
-  });
+  // Password toggles
+  document.querySelectorAll('.pw-toggle').forEach(btn=>btn.addEventListener('click',()=>{
+    const input=btn.previousElementSibling;
+    input.type=input.type==='password'?'text':'password';
+    btn.textContent=input.type==='password'?'👁':'🙈';
+  }));
 
-  // ESC to close modals (except setup)
-  document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
-    if (document.getElementById('modal-auth').classList.contains('open')) cancelAuth();
-    if (document.getElementById('modal-change-pw').classList.contains('open')) closeModal('modal-change-pw');
+  // ESC closes modals
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape') return;
+    if(document.getElementById('modal-auth').classList.contains('open')) cancelAuth();
+    if(document.getElementById('modal-change-pw').classList.contains('open')) closeModal('modal-change-pw');
+    closeDropdown(); closeEndEditPopup();
   });
 
   // Schedule week nav
-  document.getElementById('sched-prev-week').addEventListener('click', () => {
-    state.scheduleWeek = addDays(state.scheduleWeek, -7);
-    renderSchedule();
-  });
-  document.getElementById('sched-next-week').addEventListener('click', () => {
-    state.scheduleWeek = addDays(state.scheduleWeek, 7);
-    renderSchedule();
-  });
+  document.getElementById('sched-prev-week').addEventListener('click',()=>{state.scheduleWeek=addDays(state.scheduleWeek,-7);renderSchedule();});
+  document.getElementById('sched-next-week').addEventListener('click',()=>{state.scheduleWeek=addDays(state.scheduleWeek,7);renderSchedule();});
 
   // Request page
-  const reqUser = document.getElementById('req-username');
-  reqUser.addEventListener('input', () => {
-    state.currentUser = reqUser.value.trim();
-    document.getElementById('myshift-username').value = reqUser.value;
-  });
-  document.getElementById('req-prev-week').addEventListener('click', () => {
-    state.requestWeek = addDays(state.requestWeek, -7);
-    renderRequest();
-  });
-  document.getElementById('req-next-week').addEventListener('click', () => {
-    state.requestWeek = addDays(state.requestWeek, 7);
-    renderRequest();
-  });
-  document.getElementById('req-save-btn').addEventListener('click', saveRequestData);
-  document.getElementById('req-clear-btn').addEventListener('click', clearRequestData);
+  const reqUser=document.getElementById('req-username');
+  reqUser.addEventListener('input',()=>{state.currentUser=reqUser.value.trim();document.getElementById('myshift-username').value=reqUser.value;});
+  document.getElementById('req-prev-week').addEventListener('click',()=>{state.requestWeek=addDays(state.requestWeek,-7);renderRequest();});
+  document.getElementById('req-next-week').addEventListener('click',()=>{state.requestWeek=addDays(state.requestWeek,7);renderRequest();});
+  document.getElementById('req-save-btn').addEventListener('click',saveRequestData);
+  document.getElementById('req-clear-btn').addEventListener('click',clearRequestData);
 
   // My shift page
-  const msUser = document.getElementById('myshift-username');
-  msUser.addEventListener('input', () => {
-    state.currentUser = msUser.value.trim();
-    document.getElementById('req-username').value = msUser.value;
-  });
-  document.getElementById('myshift-search-btn').addEventListener('click', renderMyShift);
-  msUser.addEventListener('keydown', e => { if (e.key==='Enter') renderMyShift(); });
-  document.getElementById('myshift-prev-week').addEventListener('click', () => {
-    state.myShiftWeek = addDays(state.myShiftWeek, -7);
-    renderMyShift();
-  });
-  document.getElementById('myshift-next-week').addEventListener('click', () => {
-    state.myShiftWeek = addDays(state.myShiftWeek, 7);
-    renderMyShift();
-  });
+  const msUser=document.getElementById('myshift-username');
+  msUser.addEventListener('input',()=>{state.currentUser=msUser.value.trim();document.getElementById('req-username').value=msUser.value;});
+  document.getElementById('myshift-search-btn').addEventListener('click',renderMyShift);
+  msUser.addEventListener('keydown',e=>{if(e.key==='Enter')renderMyShift();});
+  document.getElementById('myshift-prev-week').addEventListener('click',()=>{state.myShiftWeek=addDays(state.myShiftWeek,-7);renderMyShift();});
+  document.getElementById('myshift-next-week').addEventListener('click',()=>{state.myShiftWeek=addDays(state.myShiftWeek,7);renderMyShift();});
 
   // Admin list week nav
-  document.getElementById('admin-list-prev-week').addEventListener('click', () => {
-    state.adminListWeek = addDays(state.adminListWeek, -7);
-    renderAdminList();
-  });
-  document.getElementById('admin-list-next-week').addEventListener('click', () => {
-    state.adminListWeek = addDays(state.adminListWeek, 7);
-    renderAdminList();
-  });
-  // Tabs
-  document.querySelectorAll('[data-tab]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.adminListTab = btn.dataset.tab;
-      document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab===state.adminListTab));
-      renderAdminList();
-    });
-  });
+  document.getElementById('admin-list-prev-week').addEventListener('click',()=>{state.adminListWeek=addDays(state.adminListWeek,-7);renderAdminList();});
+  document.getElementById('admin-list-next-week').addEventListener('click',()=>{state.adminListWeek=addDays(state.adminListWeek,7);renderAdminList();});
 
   // Admin confirm week nav
-  document.getElementById('confirm-prev-week').addEventListener('click', () => {
-    state.adminConfirmWeek = addDays(state.adminConfirmWeek, -7);
-    renderAdminConfirm();
-  });
-  document.getElementById('confirm-next-week').addEventListener('click', () => {
-    state.adminConfirmWeek = addDays(state.adminConfirmWeek, 7);
-    renderAdminConfirm();
-  });
-  document.getElementById('btn-auto-assign').addEventListener('click', autoAssign);
-  document.getElementById('btn-clear-confirm').addEventListener('click', clearConfirm);
+  document.getElementById('confirm-prev-week').addEventListener('click',()=>{state.adminConfirmWeek=addDays(state.adminConfirmWeek,-7);renderAdminConfirm();});
+  document.getElementById('confirm-next-week').addEventListener('click',()=>{state.adminConfirmWeek=addDays(state.adminConfirmWeek,7);renderAdminConfirm();});
+  document.getElementById('btn-auto-assign').addEventListener('click',autoAssign);
+  document.getElementById('btn-clear-confirm').addEventListener('click',clearConfirm);
 
   // Sidebar footer
-  document.getElementById('btn-logout').addEventListener('click', exitAdminMode);
-  document.getElementById('btn-change-pw').addEventListener('click', showChangePwModal);
+  document.getElementById('btn-logout').addEventListener('click',exitAdminMode);
+  document.getElementById('btn-change-pw').addEventListener('click',showChangePwModal);
 
-  // Initial render
-  updateNavForMode();
-  updateSidebarForMode();
+  updateNavForMode(); updateSidebarForMode();
   navigate('schedule');
 }
 
-document.addEventListener('DOMContentLoaded', init);
+document.addEventListener('DOMContentLoaded',init);
 </script>
 </body>
 </html>
