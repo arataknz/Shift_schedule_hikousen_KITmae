@@ -297,6 +297,7 @@ input:focus,select:focus{border-color:#A8A29E;box-shadow:0 0 0 2px rgba(168,162,
   <div style="display:flex;align-items:center;gap:6px">
     <div class="mobile-title">📋 シフト管理</div>
     <span class="mobile-admin-badge" id="mobile-admin-badge">管理者</span>
+    <span class="sync-status" style="font-size:9px;color:#A8A29E"></span>
   </div>
   <div style="display:flex;align-items:center;gap:8px">
     <div class="mode-toggle-mini">
@@ -313,6 +314,7 @@ input:focus,select:focus{border-color:#A8A29E;box-shadow:0 0 0 2px rgba(168,162,
   <div class="sidebar-header">
     <div class="sidebar-title">📋 シフト管理</div>
     <div id="admin-badge" class="admin-badge" style="display:none">管理者モード</div>
+    <div class="sync-status" style="font-size:10px;margin-top:6px;color:#A8A29E"></div>
   </div>
   <div class="mode-toggle">
     <button class="mode-btn active" id="btn-mode-staff">スタッフ</button>
@@ -591,13 +593,74 @@ const JP_HOLIDAYS = new Set([
   '2026-11-03','2026-11-23'
 ]);
 
+// ════════ FIREBASE CONFIG ════════
+// 👇 FirebaseのデータベースURLをここに貼り付けてください
+const FIREBASE_DB_URL = 'https://shift-kitmae-2026-default-rtdb.asia-southeast1.firebasedatabase.app';
+// 例: 'https://shift-xxxxx-default-rtdb.firebaseio.com'
+const FB_ENABLED = FIREBASE_DB_URL && !FIREBASE_DB_URL.includes('YOUR_FIREBASE');
+const FB_PATH = FB_ENABLED ? `${FIREBASE_DB_URL}/shiftapp.json` : '';
+
 // ════════ STORAGE ════════
 window.storage = {
   get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } },
-  set(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch(e) { console.error(e); } },
-  remove(key) { localStorage.removeItem(key); },
+  set(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch(e) { console.error(e); } fbSave(); },
+  remove(key) { localStorage.removeItem(key); fbSave(); },
   keys() { return Object.keys(localStorage); }
 };
+
+// ════════ FIREBASE SYNC ════════
+let fbSyncTimer = null;
+
+async function fbLoad() {
+  if (!FB_ENABLED) return;
+  setSyncStatus('syncing');
+  try {
+    const res = await fetch(FB_PATH);
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    if (data && typeof data === 'object') {
+      Object.entries(data).forEach(([k, v]) => {
+        localStorage.setItem(k, JSON.stringify(v));
+      });
+    }
+    setSyncStatus('ok');
+  } catch(e) {
+    console.warn('Firebase load failed, using local data:', e);
+    setSyncStatus('error');
+  }
+}
+
+function fbSave() {
+  if (!FB_ENABLED) return;
+  clearTimeout(fbSyncTimer);
+  fbSyncTimer = setTimeout(async () => {
+    try {
+      const data = {};
+      Object.keys(localStorage).forEach(k => {
+        try { data[k] = JSON.parse(localStorage.getItem(k)); }
+        catch { data[k] = localStorage.getItem(k); }
+      });
+      const res = await fetch(FB_PATH, {
+        method: 'PUT',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error(res.status);
+      setSyncStatus('ok');
+    } catch(e) {
+      console.warn('Firebase save failed:', e);
+      setSyncStatus('error');
+    }
+  }, 800);
+}
+
+function setSyncStatus(status) {
+  document.querySelectorAll('.sync-status').forEach(el => {
+    if (status === 'syncing') { el.textContent = '☁ 同期中…'; el.style.color = '#F59E0B'; }
+    else if (status === 'ok')  { el.textContent = '☁ 同期済み'; el.style.color = '#22C55E'; }
+    else                       { el.textContent = '⚠ 同期エラー'; el.style.color = '#EF4444'; }
+  });
+}
 
 // ════════ CRYPTO ════════
 async function sha256(text) {
@@ -1542,7 +1605,9 @@ function buildBottomNav(){
 }
 
 // ════════ INIT ════════
-function init(){
+async function init(){
+  // Firebase から最新データを取得してからアプリを起動
+  await fbLoad();
   buildSidebar(); buildBottomNav();
   // Mode toggles
   document.getElementById('btn-mode-staff').addEventListener('click',()=>{if(state.isAdmin)exitAdminMode();});
@@ -1622,6 +1687,14 @@ function init(){
 }
 
 document.addEventListener('DOMContentLoaded',init);
+
+// タブに戻ったとき・30秒ごとに再同期
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&FB_ENABLED) fbLoad().then(()=>renderPage(state.currentPage));
+});
+setInterval(()=>{
+  if(!document.hidden&&FB_ENABLED) fbLoad().then(()=>renderPage(state.currentPage));
+},30000);
 </script>
 </body>
 </html>
